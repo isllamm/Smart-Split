@@ -1,0 +1,23 @@
+{
+  "@@locale": "ar",
+  "appTitle": "سمارت سبليت",
+  "appTagline": "تقسيم الفواتير بالذكاء الاصطناعي وتصفية الديون أوفلاين",
+  "groups": "المجموعات",
+  "scanReceipt": "مسح فاتورة (AI)",
+  "settleUp": "تصفية الديون",
+  "analytics": "الإحصائيات",
+  "netBalance": "صافي الرصيد",
+  "owedToYou": "ليك فلوس",
+  "youOwe": "عليك فلوس",
+  "themeLight": "الوضع الفاتح",
+  "themeDark": "الوضع الداكن",
+  "languageToggle": "English",
+  "phase1StatusTitle": "المرحلة ١: الأساس والمحرك المالي",
+  "phase1StatusSubtitle": "دقة Money الصحيحة · Largest Remainder · Minimum Cash Flow",
+  "invariantVerified": "تم التحقق: صفر فرق قروش (0.00)",
+  "sampleSimplificationTitle": "عرض حي لتصفية الديون",
+  "sampleSimplificationSubtitle": "تقليص تحويلات ٤ أعضاء لأقل عدد ممكن",
+  "paysLabel": "يحوّل إلى",
+  "routePlaceholderTitle": "قريباً في المرحلة القادمة",
+  "backToDashboard": "العودة للرئيسية"
+}

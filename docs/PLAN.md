@@ -181,7 +181,7 @@ smart_split/
 
 ### Phase 1: Foundation, Design System & Financial Domain Core
 
-**Status:** `[ ] Not Started`
+**Status:** `[x] Completed`
 
 #### 1.1 Goal & Portfolio Value
 Establish the clean architecture skeleton, Material 3 bilingual design system (matching `docs/prototype/index.html`), strict static analysis + CI, and a 100%-tested pure Dart financial core (`Money`, Largest Remainder allocator, `SplitStrategy` hierarchy, and `DebtSimplifier`).
@@ -228,13 +228,13 @@ Establish the clean architecture skeleton, Material 3 bilingual design system (m
    - Routes: `/groups`, `/groups/:groupId`, `/groups/:groupId/scan`, `/groups/:groupId/split`, `/groups/:groupId/settle`, `/groups/:groupId/analytics`, `/auth`, `/join/:inviteCode`.
 
 #### 1.4 Agent Execution Checklist
-- [ ] Initialize Flutter project (`flutter create --org org.smartsplit --project-name smart_split .`) and configure `pubspec.yaml` + `analysis_options.yaml` (`very_good_analysis`).
-- [ ] Configure `l10n.yaml` + `app_en.arb` + `app_ar.arb` and generate localizations.
-- [ ] Implement `Money`, `CurrencyCode`, `Failure`, `Result<T>`, `UseCase`, and `LargestRemainderAllocator`.
-- [ ] Write unit tests for `Money` & `LargestRemainderAllocator` BEFORE strategy implementation.
-- [ ] Implement all 4 `SplitStrategy` classes + `DebtSimplifier` and achieve 100% test pass.
-- [ ] Implement `AppColorsExtension`, `AppTheme`, `ThemeCubit`, `LocaleCubit`, `AppBlocObserver`, `GoRouter` skeleton, and `get_it` setup.
-- [ ] Add `.github/workflows/ci.yml` (`dart format`, `flutter analyze --fatal-infos`, `flutter test`).
+- [x] Initialize Flutter project (`flutter create --org org.smartsplit --project-name smart_split .`) and configure `pubspec.yaml` + `analysis_options.yaml` (`very_good_analysis`).
+- [x] Configure `l10n.yaml` + `app_en.arb` + `app_ar.arb` and generate localizations.
+- [x] Implement `Money`, `CurrencyCode`, `Failure`, `Result<T>`, `UseCase`, and `LargestRemainderAllocator`.
+- [x] Write unit tests for `Money` & `LargestRemainderAllocator` BEFORE strategy implementation.
+- [x] Implement all 4 `SplitStrategy` classes + `DebtSimplifier` and achieve 100% test pass.
+- [x] Implement `AppColorsExtension`, `AppTheme`, `ThemeCubit`, `LocaleCubit`, `AppBlocObserver`, `GoRouter` skeleton, and `get_it` setup.
+- [x] Add `.github/workflows/ci.yml` (`dart format`, `flutter analyze --fatal-infos`, `flutter test`).
 
 #### 1.5 Testing & Verification Plan
 - `test/core/domain/money_test.dart`: currency mismatch error, arithmetic, minor-unit conversion.

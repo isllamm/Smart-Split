@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appTitle": "Smart Split",
+  "appTagline": "Offline-First AI Receipt Splitting & Debt Simplification",
+  "groups": "Groups",
+  "scanReceipt": "Scan Receipt (AI)",
+  "settleUp": "Settle Up",
+  "analytics": "Analytics",
+  "netBalance": "Net Balance",
+  "owedToYou": "Owed to you",
+  "youOwe": "You owe",
+  "themeLight": "Light Mode",
+  "themeDark": "Dark Mode",
+  "languageToggle": "العربية",
+  "phase1StatusTitle": "Phase 1: Foundation & Financial Core",
+  "phase1StatusSubtitle": "Pure Dart Money · Largest Remainder · Minimum Cash Flow",
+  "invariantVerified": "Invariant Verified: 0.00 minor-unit drift",
+  "sampleSimplificationTitle": "Live Debt Simplification Demo",
+  "sampleSimplificationSubtitle": "4 members reduced to minimum transfers",
+  "paysLabel": "pays",
+  "routePlaceholderTitle": "Coming in Upcoming Phase",
+  "backToDashboard": "Back to Dashboard"
+}
