@@ -1,0 +1,115 @@
+# Smart Split — Offline-First AI Receipt Splitting & Debt Simplification
+
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)
+![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2B%20SOLID-059669)
+![State Management](https://img.shields.io/badge/State-BLoC%20%26%20Cubit-0D9488)
+![Backend](https://img.shields.io/badge/Backend-Supabase%20%2B%20Drift-3ECF8E)
+![AI](https://img.shields.io/badge/AI-Gemini%204%20Hydrogen-4285F4)
+
+**Smart Split** is a production-grade Flutter portfolio project built to solve real-world group expense & itemized receipt splitting with **zero floating-point drift**, **offline-first SQLite synchronization**, **multimodal AI receipt scanning**, and **graph-based debt simplification** — in both **Arabic (RTL)** and **English (LTR)**.
+
+---
+
+> ### 🤖 Start Here for AI Coding Agents
+> Before writing or modifying any code in this repository, read these files in strict order:
+> 1. **[AGENTS.md](./AGENTS.md)** — Mandatory guardrails, layer boundaries, financial invariants, security rules, and verification gate.
+> 2. **[docs/RULES.md](./docs/RULES.md)** — Explicit DO/DON'T standards for Clean Architecture, BLoC vs. Cubit, SOLID, Drift Outbox, Supabase RLS, and testing.
+> 3. **[docs/PLAN.md](./docs/PLAN.md)** — Detailed 5-phase implementation blueprint with checklists, schemas, BLoC specs, and test plans.
+> 4. **[docs/prototype/index.html](./docs/prototype/index.html)** — Interactive UI/UX & Material 3 design token specification (Light/Dark, EN/AR RTL).
+
+---
+
+## Key Engineering Highlights
+
+- **Clean Architecture + SOLID Principles:** Strict `presentation → domain ← data` dependency inversion. The `domain/` layer is 100% pure Dart with zero Flutter, Drift, or Supabase dependencies, using polymorphic `SplitStrategy` implementations and focused repository contracts.
+- **Disciplined BLoC & Cubit Usage:** `Bloc` + `bloc_concurrency` (`droppable()`, `restartable()`, `sequential()`) for event-driven, concurrency-safe workflows (`ReceiptScannerBloc`, `SplitCanvasBloc`, `SyncBloc`, `SettlementBloc`); `Cubit` for synchronous UI/preference state (`ThemeCubit`, `LocaleCubit`, `GroupFilterCubit`, `AnalyticsCubit`, `ExportSummaryCubit`).
+- **Financial Precision (`Money` + Largest Remainder Method):** Monetary values are never stored as `double`. All calculations run on integer minor units (piasters/cents) using the **Largest Remainder Method** for proportional tax, service charge, and discount allocation — guaranteeing `sum(shares) == total` with `0.00` rounding loss.
+- **Minimum Cash Flow Debt Simplification:** Greedy graph matching reduces complex multi-member debt webs (e.g., 6 transfers) into the minimal settlement set ($\le M - 1$ transfers) while preserving every member's exact net balance.
+- **Offline-First Single Source of Truth (Drift + Sync Outbox):** UI reacts exclusively to Drift SQLite streams. Every mutation atomically writes locally and appends an idempotent entry to `sync_outbox`, syncing with Supabase Postgres + Realtime when online.
+- **Zero-Secret AI Receipt Scanning:** Camera/gallery receipt photos are compressed on-device and parsed by **`gemini-4-hydrogen`** (`@google/genai` Interactions API with strict JSON schema) inside a JWT-authenticated **Supabase Edge Function** (`parse-receipt`), with an offline bilingual demo fixture mode.
+- **Bilingual RTL/LTR & Light/Dark Material 3 UI:** Full Arabic (`ar`) and English (`en`) localization using directional layouts (`EdgeInsetsDirectional`) and semantic `ThemeExtension` tokens.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart TB
+    P["Presentation Layer<br/>Material 3 Widgets · GoRouter · BLoC / Cubit"]
+    D["Domain Layer (Pure Dart)<br/>Money · LargestRemainderAllocator · SplitStrategy · DebtSimplifier · UseCases"]
+    L["Local Data (Drift SQLite SSOT)<br/>Reactive DAOs · Atomic SyncOutbox"]
+    R["Cloud Backend (Supabase)<br/>Auth · Postgres + RLS · Realtime · Storage · Edge Function (Gemini 4 Hydrogen)"]
+
+    P --> D
+    L -.->|implements| D
+    L <-->|SyncBloc sequential queue| R
+```
+
+---
+
+## Tech Stack
+
+| Category | Choice | Purpose |
+|---|---|---|
+| **Framework** | Flutter (Material 3) | Cross-platform UI, Drag & Drop Split Canvas, RTL/LTR |
+| **State Management** | `flutter_bloc`, `bloc_concurrency`, `freezed` | Deterministic events/states & concurrency safety |
+| **DI & Routing** | `get_it`, `go_router` | Service locator composition root & Deep Links (`smartsplit://join/:code`) |
+| **Local Database** | `drift`, `sqlite3_flutter_libs` | Offline-first reactive SSOT & transactional `sync_outbox` |
+| **Backend & Auth** | `supabase_flutter` | Auth, PostgreSQL with strict RLS, Realtime, Storage |
+| **AI Parsing** | `@google/genai` (`gemini-4-hydrogen`) | Multimodal structured JSON extraction in Deno Edge Function |
+| **Export & Charts** | `pdf`, `printing`, `share_plus`, `fl_chart` | Bilingual RTL/LTR PDF reports, WhatsApp share cards, analytics |
+| **Quality & CI** | `very_good_analysis`, `bloc_test`, `mocktail` | Strict static linting, unit/DAO/BLoC/widget tests, GitHub Actions |
+
+---
+
+## Interactive Design Prototype
+
+A self-contained interactive prototype covering all 5 core screens—including live **Arabic RTL / English LTR**, **Light / Dark Mode**, **Offline queue simulation**, and a **live Drag-and-Drop / Tap Split Canvas with real integer Largest Remainder math**—is available at:
+
+- [`docs/prototype/index.html`](./docs/prototype/index.html) (open directly in any browser)
+
+---
+
+## Implementation Roadmap
+
+| Phase | Scope | Status |
+|---|---|---|
+| **Phase 1** | Project setup, Material 3 Design System, EN/AR l10n, `Money`, `SplitStrategy`, `DebtSimplifier`, CI | `[ ] Not Started` |
+| **Phase 2** | Drift SQLite SSOT, `SyncOutbox`, Groups/Expenses/Settlements BLoCs & core UI screens | `[ ] Not Started` |
+| **Phase 3** | Gemini Edge Function (`parse-receipt`), `ReceiptScannerBloc`, Drag & Drop `SplitCanvasBloc` | `[ ] Not Started` |
+| **Phase 4** | Supabase Auth, Postgres DDL + RLS + Indexes, Bidirectional `SyncBloc`, Realtime, Deep Linking | `[ ] Not Started` |
+| **Phase 5** | Spending Analytics (`AnalyticsCubit`), Bilingual PDF/Image Export, Polish & Portfolio Showcase | `[ ] Not Started` |
+
+---
+
+## Local Development Setup
+
+### Prerequisites
+1. **Flutter SDK** (stable 3.x) installed and available on your `PATH` (`flutter doctor`).
+2. **Supabase CLI** (for local Postgres migrations, advisors, and Edge Function serving).
+3. **Gemini API Key** configured exclusively as a Supabase Edge Function secret (`GEMINI_API_KEY`) — never placed in Flutter client code.
+
+### Commands (once Phase 1 scaffolding is initialized)
+
+```bash
+# 1. Install dependencies & generate l10n / Freezed / Drift code
+flutter pub get
+flutter gen-l10n
+dart run build_runner build --delete-conflicting-outputs
+
+# 2. Run static checks & full test suite
+dart format --output=none --set-exit-if-changed .
+flutter analyze --fatal-infos
+flutter test --coverage
+
+# 3. Run app with Supabase public config (never pass secret keys here!)
+flutter run \
+  --dart-define=SUPABASE_URL=https://your-project.supabase.co \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+```
+
+---
+
+## Project Structure
+
+See [`docs/PLAN.md`](./docs/PLAN.md#2-target-repository-structure) for the complete Feature-First Clean Architecture directory layout.

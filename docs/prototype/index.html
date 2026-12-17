@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Split — Interactive Flutter Design Prototype</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Scoped phone frame themes (Light & Dark Material 3 Emerald/Teal/Slate) */
+    .phone-light {
+      --p-bg: #F8FAFC;
+      --p-surface: #FFFFFF;
+      --p-surface-var: #F1F5F9;
+      --p-primary: #059669;
+      --p-primary-soft: #ECFDF5;
+      --p-primary-text: #065F46;
+      --p-secondary: #0D9488;
+      --p-owed: #059669;
+      --p-debt: #E11D48;
+      --p-debt-soft: #FFF1F2;
+      --p-warn: #D97706;
+      --p-warn-soft: #FEF3C7;
+      --p-text: #0F172A;
+      --p-muted: #475569;
+      --p-border: #E2E8F0;
+      --p-nav: #FFFFFF;
+    }
+    .phone-dark {
+      --p-bg: #0B1120;
+      --p-surface: #111827;
+      --p-surface-var: #1E293B;
+      --p-primary: #10B981;
+      --p-primary-soft: rgba(16, 185, 129, 0.14);
+      --p-primary-text: #34D399;
+      --p-secondary: #14B8A6;
+      --p-owed: #34D399;
+      --p-debt: #FB7185;
+      --p-debt-soft: rgba(251, 113, 133, 0.14);
+      --p-warn: #FBBF24;
+      --p-warn-soft: rgba(251, 191, 36, 0.15);
+      --p-text: #F8FAFC;
+      --p-muted: #94A3B8;
+      --p-border: #1E293B;
+      --p-nav: #0F172A;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .scan-shimmer {
+      animation: shimmer 1.1s ease-in-out infinite;
+    }
+    .drop-active {
+      outline: 2px dashed var(--p-primary);
+      outline-offset: 2px;
+      transform: scale(1.04);
+    }
+    /* Custom subtle scrollbar inside phone viewport */
+    .phone-scroll::-webkit-scrollbar { width: 4px; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-3 sm:p-5">
+  <div class="max-w-7xl mx-auto space-y-4">
+    <!-- Top Workspace Control Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm">
+            SS
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-[var(--foreground)] truncate">
+              Smart Split — Interactive Flutter Design Prototype
+            </h1>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Clean Architecture · BLoC/Cubit · Drift Offline-First · Gemini 4 Hydrogen Receipt AI
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Simulation Toggles -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-lang" type="button" onclick="toggleLang()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:opacity-90 transition cursor-pointer">
+            Language: EN (LTR) ↔ عربي (RTL)
+          </button>
+          <button id="btn-theme" type="button" onclick="togglePhoneTheme()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:opacity-90 transition cursor-pointer">
+            Phone: Light Mode
+          </button>
+          <button id="btn-net" type="button" onclick="toggleOffline()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:opacity-90 transition cursor-pointer">
+            Network: Online (Synced)
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen Switcher Pills -->
+      <div id="screen-pills" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+    </header>
+
+    <!-- Main Split Layout: Phone Prototype (Left) + Architecture & Tokens Inspector (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Phone Frame Column -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-[390px] rounded-[36px] p-2.5 bg-slate-900 border-4 border-slate-700 shadow-2xl">
+          <!-- Phone Inner Viewport -->
+          <div id="phone-viewport" dir="ltr"
+            class="phone-light rounded-[28px] overflow-hidden flex flex-col h-[740px] relative transition-colors duration-200"
+            style="background: var(--p-bg); color: var(--p-text);">
+
+            <!-- Simulated Mobile Status Bar -->
+            <div class="px-5 pt-2.5 pb-1.5 flex items-center justify-between text-xs font-semibold shrink-0"
+              style="background: var(--p-surface); color: var(--p-text);">
+              <span>13:45</span>
+              <div class="w-20 h-4 rounded-full bg-slate-900/90"></div>
+              <div class="flex items-center gap-1.5">
+                <span id="status-sync-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="status-net-label" class="text-xs">5G</span>
+              </div>
+            </div>
+
+            <!-- Offline Queue Banner (Shown when Offline mode simulated) -->
+            <div id="offline-banner"
+              class="hidden px-3 py-1.5 text-xs font-medium flex items-center justify-between shrink-0"
+              style="background: var(--p-warn-soft); color: var(--p-warn); border-bottom: 1px solid var(--p-border);">
+              <span id="offline-banner-text">Offline mode · 2 mutations queued in Drift outbox</span>
+              <button type="button" onclick="toggleOffline()" class="underline font-semibold cursor-pointer text-xs">
+                <span id="offline-retry-text">Sync</span>
+              </button>
+            </div>
+
+            <!-- Scrollable Screen Content -->
+            <main id="phone-content" class="flex-1 overflow-y-auto phone-scroll p-3.5 space-y-3"></main>
+
+            <!-- Phone Toast -->
+            <div id="phone-toast"
+              class="hidden absolute bottom-16 left-4 right-4 px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-lg text-white bg-slate-900/95 z-30 text-center">
+            </div>
+
+            <!-- Share Card Preview Modal Overlay (Screen 4) -->
+            <div id="share-modal"
+              class="hidden absolute inset-0 bg-black/60 z-40 p-4 flex items-center justify-center">
+              <div class="w-full rounded-2xl p-4 space-y-3 shadow-2xl"
+                style="background: var(--p-surface); color: var(--p-text); border: 1px solid var(--p-border);">
+                <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--p-border);">
+                  <span id="modal-title" class="text-sm font-bold">WhatsApp / PDF Summary Card</span>
+                  <button type="button" onclick="closeShareModal()" class="text-xs font-bold px-2 py-1 rounded-lg cursor-pointer"
+                    style="background: var(--p-surface-var); color: var(--p-muted);">✕</button>
+                </div>
+                <div id="modal-card-body" class="rounded-xl p-3 space-y-2 text-xs"
+                  style="background: var(--p-primary-soft); border: 1px solid var(--p-border);"></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="triggerShareToast('pdf')"
+                    class="py-2 rounded-xl text-xs font-semibold text-white cursor-pointer"
+                    style="background: var(--p-primary);">
+                    <span id="modal-pdf-btn">Export PDF</span>
+                  </button>
+                  <button type="button" onclick="triggerShareToast('img')"
+                    class="py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                    style="background: var(--p-surface-var); color: var(--p-text);">
+                    <span id="modal-img-btn">Share Image</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Bar -->
+            <nav id="phone-bottom-nav" class="grid grid-cols-5 border-t px-1 py-1.5 shrink-0"
+              style="background: var(--p-nav); border-color: var(--p-border);"></nav>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture & Design Tokens Inspector Column -->
+      <aside class="lg:col-span-7 space-y-4">
+        <!-- Live BLoC & Clean Architecture Inspector -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Live Architecture Map</span>
+              <h2 id="insp-title" class="text-base font-bold text-[var(--foreground)]">Screen 1: Groups Dashboard</h2>
+            </div>
+            <span id="insp-phase-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--content)] border border-[var(--border)]">
+              Phase 2 · Offline-First
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--muted-foreground)]">Presentation & State</div>
+              <div id="insp-bloc" class="font-mono font-semibold text-[var(--foreground)]"></div>
+              <div id="insp-concurrency" class="text-[var(--muted-foreground)]"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--muted-foreground)]">Domain UseCases & Algorithms</div>
+              <div id="insp-domain" class="font-mono font-semibold text-[var(--foreground)]"></div>
+              <div id="insp-solid" class="text-[var(--muted-foreground)]"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1 sm:col-span-2">
+              <div class="font-semibold text-[var(--muted-foreground)]">Data Layer (Drift SSOT + Supabase)</div>
+              <div id="insp-data" class="font-mono text-[var(--foreground)]"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Event Log -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">Simulated AppBlocObserver Event Stream</span>
+              <button type="button" onclick="clearEventLog()" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Clear</button>
+            </div>
+            <div id="bloc-event-log"
+              class="font-mono text-xs rounded-xl p-2.5 bg-[var(--content)] border border-[var(--border)] space-y-1 max-h-36 overflow-y-auto">
+            </div>
+          </div>
+        </section>
+
+        <!-- Material 3 Design System Tokens -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Smart Split Material 3 Design Tokens</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">AppColorsExtension · 8dp Grid</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg shrink-0" style="background:#059669"></span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">Primary Emerald</div>
+                <div class="font-mono text-[var(--muted-foreground)]">#059669 / #10B981</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg shrink-0" style="background:#0D9488"></span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">Secondary Teal</div>
+                <div class="font-mono text-[var(--muted-foreground)]">#0D9488 / #14B8A6</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg shrink-0" style="background:#E11D48"></span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">Debt Rose</div>
+                <div class="font-mono text-[var(--muted-foreground)]">#E11D48 / #FB7185</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg shrink-0 border border-[var(--border)]" style="background:#F8FAFC"></span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">Light Canvas</div>
+                <div class="font-mono text-[var(--muted-foreground)]">#F8FAFC / #FFFFFF</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg shrink-0 border border-[var(--border)]" style="background:#0B1120"></span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">Dark Canvas</div>
+                <div class="font-mono text-[var(--muted-foreground)]">#0B1120 / #111827</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg shrink-0" style="background:#D97706"></span>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">Sync Pending</div>
+                <div class="font-mono text-[var(--muted-foreground)]">#D97706 / #FBBF24</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)]">Financial Invariant</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">All math uses integer minor units (piasters) + Largest Remainder Method.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)]">RTL / LTR Parity</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">EdgeInsetsDirectional &amp; bilingual .arb dictionaries built-in.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)]">Zero Client Secrets</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Gemini 4 Hydrogen runs inside JWT-gated Supabase Edge Function.</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & TRANSLATIONS (EN LTR / AR RTL)
+    // =========================================================================
+    const state = {
+      screen: 0, // 0: Groups, 1: Detail, 2: AI Split Canvas, 3: Settlement, 4: Analytics
+      lang: 'en',
+      phoneTheme: 'light',
+      offline: false,
+      detailTab: 'expenses', // 'expenses' | 'balances'
+      selectedMemberId: 'm1',
+      includeVat: true,
+      includeService: true,
+      scanningAnim: false,
+      simplifiedMode: true,
+      settledIds: new Set(),
+      draggedItemId: null,
+      eventLogs: [
+        '[GroupsListBloc] GroupsWatchStarted -> Drift stream active',
+        '[SyncBloc] SyncStatus = synced (0 outbox items)'
+      ],
+      members: [
+        { id: 'm1', en: 'Islam', ar: 'إسلام', initEn: 'IS', initAr: 'إس', color: '#059669' },
+        { id: 'm2', en: 'Omar', ar: 'عمر', initEn: 'OM', initAr: 'عم', color: '#0D9488' },
+        { id: 'm3', en: 'Sara', ar: 'سارة', initEn: 'SA', initAr: 'سا', color: '#6366F1' },
+        { id: 'm4', en: 'Nour', ar: 'نور', initEn: 'NO', initAr: 'نو', color: '#D97706' }
+      ],
+      // Monetary amounts stored strictly as integer minor units (piasters = EGP * 100)
+      receiptItems: [
+        { id: 'i1', en: 'Taameya Platter (x2)', ar: 'طبق طعمية (×٢)', minor: 18000, assignees: new Set(['m1', 'm2']) },
+        { id: 'i2', en: 'Sausage Hawawshi', ar: 'حواوشي سجق', minor: 16500, assignees: new Set(['m2']) },
+        { id: 'i3', en: 'Zooba Koshary Bowl', ar: 'طبق كشري زوبا', minor: 14500, assignees: new Set(['m3', 'm4']) },
+        { id: 'i4', en: 'Fresh Mint Lemonade (x4)', ar: 'ليمون بالنعناع (×٤)', minor: 22000, assignees: new Set(['m1', 'm2', 'm3', 'm4']) },
+        { id: 'i5', en: 'Baked Om Ali', ar: 'أم علي فرن', minor: 11500, assignees: new Set(['m3', 'm4']) }
+      ]
+    };
+
+    const i18n = {
+      en: {
+        currency: 'EGP',
+        screens: ['Groups', 'Group Detail', 'AI Split', 'Settle Up', 'Analytics'],
+        netOwedTitle: 'Net Balance Across Groups',
+        owedToYou: 'Owed to you',
+        youOwe: 'You owe',
+        activeGroups: 'Active Groups',
+        membersLabel: 'members',
+        synced: 'Synced',
+        queued: 'Queued',
+        scanCta: 'Scan Receipt (AI)',
+        settleCta: 'Settle Up',
+        expensesTab: 'Expenses',
+        balancesTab: 'Balances',
+        inviteCode: 'Invite: DAHAB-26',
+        aiBanner: 'Gemini 4 Hydrogen · 98% confidence · Zooba Zamalek',
+        rescan: 'Re-Scan',
+        tapOrDragHint: 'Tap an item for selected member, drag onto a member pill, or tap Split All:',
+        splitAll: 'Split All',
+        vatToggle: '14% VAT',
+        serviceToggle: '12% Service',
+        subtotal: 'Subtotal',
+        receiptTotal: 'Receipt Total',
+        invariantOk: 'Invariant OK: Sum of Shares == Receipt Total (0.00 diff)',
+        invariantWarn: 'Assign all items so every share reconciles to 0.00 diff',
+        saveSplitBtn: 'Commit Split to Drift & Outbox',
+        rawDebts: 'Raw Debts (6)',
+        simplifiedDebts: 'Simplified (3)',
+        savingsBadge: '50% fewer transfers via Minimum Cash Flow',
+        markSettled: 'Mark Settled',
+        settledBadge: 'Settled',
+        pays: 'pays',
+        previewCardBtn: 'Preview WhatsApp / PDF Card',
+        shareModalTitle: 'WhatsApp / PDF Summary Card',
+        exportPdf: 'Export PDF',
+        shareImg: 'Share Image',
+        offlineMsg: 'Offline mode · 2 mutations queued in Drift outbox',
+        syncBtn: 'Sync',
+        analyticsTitle: 'Dahab Trip Spending',
+        topSpender: 'Top Contributor',
+        byCategory: 'By Category',
+        memberContrib: 'Member Contributions vs Fair Share',
+        catFood: 'Food & Dining',
+        catStay: 'Accommodation',
+        catRide: 'Transport',
+        catFun: 'Activities',
+        groups: [
+          { id: 'g1', name: 'Dahab Trip 2026', sub: '4 members · 12 expenses', balanceMinor: 142500, positive: true, pending: false },
+          { id: 'g2', name: 'Zooba Dinner', sub: '4 members · AI Receipt', balanceMinor: 48500, positive: true, pending: true },
+          { id: 'g3', name: 'Maadi Apartment', sub: '3 members · Utilities', balanceMinor: 31000, positive: false, pending: true }
+        ],
+        rawTransfers: [
+          { id: 'r1', from: 'm2', to: 'm1', minor: 32000 },
+          { id: 'r2', from: 'm3', to: 'm1', minor: 28500 },
+          { id: 'r3', from: 'm4', to: 'm1', minor: 19000 },
+          { id: 'r4', from: 'm3', to: 'm2', minor: 14000 },
+          { id: 'r5', from: 'm4', to: 'm2', minor: 11500 },
+          { id: 'r6', from: 'm2', to: 'm4', minor: 8000 }
+        ],
+        simplifiedTransfers: [
+          { id: 's1', from: 'm2', to: 'm1', minor: 48500 },
+          { id: 's2', from: 'm3', to: 'm1', minor: 42500 },
+          { id: 's3', from: 'm4', to: 'm1', minor: 22500 }
+        ]
+      },
+      ar: {
+        currency: 'ج.م',
+        screens: ['المجموعات', 'تفاصيل الجروب', 'تقسيم AI', 'تصفية الديون', 'الإحصائيات'],
+        netOwedTitle: 'صافي الرصيد في كل المجموعات',
+        owedToYou: 'ليك فلوس',
+        youOwe: 'عليك فلوس',
+        activeGroups: 'المجموعات النشطة',
+        membersLabel: 'أعضاء',
+        synced: 'متزامن',
+        queued: 'في الانتظار',
+        scanCta: 'مسح فاتورة (AI)',
+        settleCta: 'تصفية الديون',
+        expensesTab: 'المصاريف',
+        balancesTab: 'الأرصدة',
+        inviteCode: 'كود الدعوة: DAHAB-26',
+        aiBanner: 'Gemini 4 Hydrogen · دقة ٩٨٪ · زوبا الزمالك',
+        rescan: 'إعادة مسح',
+        tapOrDragHint: 'اضغط على الصنف لتعيينه للعضو المحدد، أو اسحبه على اسم العضو، أو قسّمه على الكل:',
+        splitAll: 'على الكل',
+        vatToggle: 'ضريبة ١٤٪',
+        serviceToggle: 'خدمة ١٢٪',
+        subtotal: 'المجموع الفرعي',
+        receiptTotal: 'إجمالي الفاتورة',
+        invariantOk: 'تطابق ١٠٠٪: مجموع الأنصبة يساوي إجمالي الفاتورة (فرق 0.00)',
+        invariantWarn: 'عيّن كل الأصناف ليتم توزيع الفاتورة بدون أي فرق',
+        saveSplitBtn: 'حفظ التقسيم في Drift و Sync Outbox',
+        rawDebts: 'قبل التبسيط (٦)',
+        simplifiedDebts: 'بعد التبسيط (٣)',
+        savingsBadge: 'تقليل التحويلات ٥٠٪ بخوارزمية Minimum Cash Flow',
+        markSettled: 'تأكيد السداد',
+        settledBadge: 'تم السداد',
+        pays: 'يحوّل إلى',
+        previewCardBtn: 'معاينة كارت واتساب / PDF',
+        shareModalTitle: 'ملخص الحساب للمشاركة (واتساب / PDF)',
+        exportPdf: 'تصدير PDF',
+        shareImg: 'مشاركة كصورة',
+        offlineMsg: 'وضع أوفلاين · ٢ تعديلات في انتظار المزامنة',
+        syncBtn: 'مزامنة',
+        analyticsTitle: 'تحليل مصاريف رحلة دهب',
+        topSpender: 'الأكثر دفعاً',
+        byCategory: 'توزيع الفئات',
+        memberContrib: 'المدفوع مقابل النصيب العادل',
+        catFood: 'مطاعم وكافيهات',
+        catStay: 'إقامة وفندق',
+        catRide: 'مواصلات',
+        catFun: 'أنشطة ورحلات',
+        groups: [
+          { id: 'g1', name: 'رحلة دهب ٢٠٢٦', sub: '٤ أعضاء · ١٢ مصروف', balanceMinor: 142500, positive: true, pending: false },
+          { id: 'g2', name: 'عشا زوبا الزمالك', sub: '٤ أعضاء · فاتورة AI', balanceMinor: 48500, positive: true, pending: true },
+          { id: 'g3', name: 'سكن المعادي', sub: '٣ أعضاء · فواتير البيت', balanceMinor: 31000, positive: false, pending: true }
+        ],
+        rawTransfers: [
+          { id: 'r1', from: 'm2', to: 'm1', minor: 32000 },
+          { id: 'r2', from: 'm3', to: 'm1', minor: 28500 },
+          { id: 'r3', from: 'm4', to: 'm1', minor: 19000 },
+          { id: 'r4', from: 'm3', to: 'm2', minor: 14000 },
+          { id: 'r5', from: 'm4', to: 'm2', minor: 11500 },
+          { id: 'r6', from: 'm2', to: 'm4', minor: 8000 }
+        ],
+        simplifiedTransfers: [
+          { id: 's1', from: 'm2', to: 'm1', minor: 48500 },
+          { id: 's2', from: 'm3', to: 'm1', minor: 42500 },
+          { id: 's3', from: 'm4', to: 'm1', minor: 22500 }
+        ]
+      }
+    };
+
+    const inspectorSpecs = [
+      {
+        title: 'Screen 1: Groups Dashboard (GroupsDashboardPage)',
+        phase: 'Phase 2 · Offline-First SSOT',
+        bloc: 'GroupsListBloc + ThemeCubit + LocaleCubit',
+        concurrency: 'emit.forEach(watchGroups) · droppable() on GroupCreated',
+        domain: 'WatchGroupsUseCase · CreateGroupUseCase · Money',
+        solid: 'SRP: NetBalanceBanner & GroupCard are const StatelessWidgets',
+        data: 'Drift GroupsDao (SQLite SSOT) + atomic SyncOutbox enqueue'
+      },
+      {
+        title: 'Screen 2: Group Detail & Balances (GroupDetailPage)',
+        phase: 'Phase 2 & 4 · Reactive Streams + Deep Link',
+        bloc: 'GroupDetailBloc + GroupFilterCubit',
+        concurrency: 'Combines Group + Expenses + Settlement streams via Rx/Stream',
+        domain: 'WatchGroupExpensesUseCase · WatchGroupSettlementSummaryUseCase',
+        solid: 'ISP: Segregated GroupRepository / ExpenseRepository / SettlementRepository',
+        data: 'Drift ExpensesDao + Supabase Realtime postgres_changes subscription'
+      },
+      {
+        title: 'Screen 3: AI Receipt Scanner & Split Canvas (SplitCanvasPage)',
+        phase: 'Phase 3 · Gemini 4 Hydrogen + Largest Remainder',
+        bloc: 'ReceiptScannerBloc + SplitCanvasBloc',
+        concurrency: 'droppable() on ScanRequested & SplitCanvasConfirmed',
+        domain: 'ParseReceiptUseCase · ItemizedReceiptSplitStrategy · LargestRemainderAllocator',
+        solid: 'OCP: Polymorphic SplitStrategy (Equal, Exact, %, ItemizedReceipt)',
+        data: 'Supabase Edge Function (parse-receipt -> @google/genai gemini-4-hydrogen) -> Drift'
+      },
+      {
+        title: 'Screen 4: Smart Debt Simplification (SettlementPage)',
+        phase: 'Phase 2 & 5 · Minimum Cash Flow + Export',
+        bloc: 'SettlementBloc + ExportSummaryCubit',
+        concurrency: 'droppable() on SettlementRecorded to prevent double payment',
+        domain: 'DebtSimplifier (Greedy Min Cash Flow <= M-1) · GenerateSettlementPdfUseCase',
+        solid: 'LSP: Conserves exact net balance invariant (sum(nets) == 0)',
+        data: 'Drift SettlementsDao -> SyncOutbox -> Supabase settlements table (RLS)'
+      },
+      {
+        title: 'Screen 5: Spending Analytics (AnalyticsPage)',
+        phase: 'Phase 5 · Charts & Portfolio Polish',
+        bloc: 'AnalyticsCubit (simple derived state)',
+        concurrency: 'Synchronous emission over WatchGroupExpensesUseCase snapshot',
+        domain: 'ComputeGroupAnalyticsUseCase (integer Money totals per category & member)',
+        solid: 'DIP: Domain computes pure Money totals; Presentation maps to chart segments',
+        data: 'Drift ExpensesDao read-only aggregate stream · RepaintBoundary charts'
+      }
+    ];
+
+    // =========================================================================
+    // 2. INTEGER MINOR-UNIT MATH & LARGEST REMAINDER METHOD
+    // =========================================================================
+    function formatMoney(minorUnits) {
+      const t = i18n[state.lang];
+      const absVal = Math.abs(minorUnits);
+      const major = Math.floor(absVal / 100);
+      const cents = String(absVal % 100).padStart(2, '0');
+      const sign = minorUnits < 0 ? '-' : '';
+      return `${sign}${major.toLocaleString('en-US')}.${cents} ${t.currency}`;
+    }
+
+    // Hamilton's Largest Remainder Method — guarantees sum(allocated) === totalMinor
+    function largestRemainderAllocate(totalMinor, weights) {
+      const sumW = weights.reduce((a, b) => a + b, 0);
+      if (sumW <= 0 || totalMinor === 0) return weights.map(() => 0);
+      const floors = weights.map((w) => Math.floor((totalMinor * w) / sumW));
+      const rem = totalMinor - floors.reduce((a, b) => a + b, 0);
+      const order = weights
+        .map((w, idx) => ({ idx, frac: (totalMinor * w) % sumW }))
+        .sort((a, b) => b.frac - a.frac || a.idx - b.idx);
+      const out = [...floors];
+      for (let i = 0; i < rem; i++) {
+        out[order[i].idx] += 1;
+      }
+      return out;
+    }
+
+    function computeSplitTotals() {
+      const memberIds = state.members.map((m) => m.id);
+      const subtotals = Object.fromEntries(memberIds.map((id) => [id, 0]));
+      let receiptSubtotal = 0;
+      let unassignedCount = 0;
+
+      for (const item of state.receiptItems) {
+        receiptSubtotal += item.minor;
+        const assignees = memberIds.filter((id) => item.assignees.has(id));
+        if (assignees.length === 0) {
+          unassignedCount += 1;
+          continue;
+        }
+        const shares = largestRemainderAllocate(
+          item.minor,
+          assignees.map(() => 1)
+        );
+        assignees.forEach((id, i) => {
+          subtotals[id] += shares[i];
+        });
+      }
+
+      const vatMinor = state.includeVat ? Math.round(receiptSubtotal * 0.14) : 0;
+      const serviceMinor = state.includeService ? Math.round(receiptSubtotal * 0.12) : 0;
+      const grandTotal = receiptSubtotal + vatMinor + serviceMinor;
+
+      const weights = memberIds.map((id) => subtotals[id]);
+      const sumWeights = weights.reduce((a, b) => a + b, 0);
+      const extraAllocated = sumWeights > 0
+        ? largestRemainderAllocate(vatMinor + serviceMinor, weights)
+        : memberIds.map(() => 0);
+
+      const totals = {};
+      memberIds.forEach((id, idx) => {
+        totals[id] = subtotals[id] + extraAllocated[idx];
+      });
+
+      const sumShares = Object.values(totals).reduce((a, b) => a + b, 0);
+      return {
+        receiptSubtotal,
+        vatMinor,
+        serviceMinor,
+        grandTotal,
+        totals,
+        sumShares,
+        diffMinor: grandTotal - sumShares,
+        unassignedCount
+      };
+    }
+
+    // =========================================================================
+    // 3. INTERACTION HANDLERS & EVENT LOGGING
+    // =========================================================================
+    function logEvent(msg) {
+      state.eventLogs.unshift(msg);
+      if (state.eventLogs.length > 12) state.eventLogs.pop();
+      renderInspector();
+    }
+
+    function clearEventLog() {
+      state.eventLogs = [];
+      renderInspector();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('phone-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function setScreen(idx) {
+      state.screen = idx;
+      logEvent(`[GoRouter] Navigate -> /${['groups', 'groups/g1', 'groups/g2/split', 'groups/g1/settle', 'groups/g1/analytics'][idx]}`);
+      render();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      logEvent(`[LocaleCubit] Locale changed -> ${state.lang.toUpperCase()} (${state.lang === 'ar' ? 'RTL' : 'LTR'})`);
+      render();
+    }
+
+    function togglePhoneTheme() {
+      state.phoneTheme = state.phoneTheme === 'light' ? 'dark' : 'light';
+      logEvent(`[ThemeCubit] ThemeMode -> ${state.phoneTheme}`);
+      render();
+    }
+
+    function toggleOffline() {
+      state.offline = !state.offline;
+      logEvent(state.offline
+        ? '[SyncBloc] Connectivity lost -> queuing mutations in Drift sync_outbox'
+        : '[SyncBloc] Connectivity restored -> sequential() outbox drain complete');
+      render();
+    }
+
+    function setDetailTab(tab) {
+      state.detailTab = tab;
+      logEvent(`[GroupFilterCubit] Selected tab -> ${tab}`);
+      renderPhone();
+    }
+
+    function selectMember(memberId) {
+      state.selectedMemberId = memberId;
+      renderPhone();
+    }
+
+    function toggleItemMember(itemId, memberId) {
+      const item = state.receiptItems.find((x) => x.id === itemId);
+      if (!item) return;
+      if (item.assignees.has(memberId)) {
+        item.assignees.delete(memberId);
+      } else {
+        item.assignees.add(memberId);
+      }
+      logEvent(`[SplitCanvasBloc] ItemAssigned(${itemId}, ${memberId}) -> LargestRemainder recalculated`);
+      renderPhone();
+    }
+
+    function splitItemAll(itemId) {
+      const item = state.receiptItems.find((x) => x.id === itemId);
+      if (!item) return;
+      if (item.assignees.size === state.members.length) {
+        item.assignees = new Set([state.selectedMemberId]);
+      } else {
+        item.assignees = new Set(state.members.map((m) => m.id));
+      }
+      logEvent(`[SplitCanvasBloc] ItemSplitAllToggled(${itemId})`);
+      renderPhone();
+    }
+
+    function toggleTax(kind) {
+      if (kind === 'vat') state.includeVat = !state.includeVat;
+      if (kind === 'service') state.includeService = !state.includeService;
+      logEvent(`[SplitCanvasBloc] TaxServiceDistributionToggled(vat=${state.includeVat}, svc=${state.includeService})`);
+      renderPhone();
+    }
+
+    function triggerRescanDemo() {
+      state.scanningAnim = true;
+      logEvent('[ReceiptScannerBloc] ReceiptScanRequested (droppable) -> Edge Function gemini-4-hydrogen');
+      renderPhone();
+      setTimeout(() => {
+        state.scanningAnim = false;
+        logEvent('[ReceiptScannerBloc] ReceiptParsed(confidence=0.98, items=5)');
+        renderPhone();
+        showToast(state.lang === 'en' ? 'Parsed 5 items via Gemini 4 Hydrogen' : 'تم تحليل ٥ أصناف عبر Gemini 4 Hydrogen');
+      }, 950);
+    }
+
+    function commitSplit() {
+      const calc = computeSplitTotals();
+      if (calc.unassignedCount > 0) {
+        showToast(i18n[state.lang].invariantWarn);
+        return;
+      }
+      logEvent('[SplitCanvasBloc] SplitCanvasConfirmed -> Drift tx + sync_outbox');
+      showToast(state.lang === 'en'
+        ? 'Saved to Drift SSOT & queued for Supabase Sync!'
+        : 'تم الحفظ في Drift وإضافته لقائمة المزامنة!');
+    }
+
+    function toggleSettlementMode(simplified) {
+      state.simplifiedMode = simplified;
+      logEvent(`[SettlementBloc] ViewMode -> ${simplified ? 'Simplified (Min Cash Flow)' : 'Raw Debts'}`);
+      renderPhone();
+    }
+
+    function markSettled(transferId) {
+      if (state.settledIds.has(transferId)) {
+        state.settledIds.delete(transferId);
+      } else {
+        state.settledIds.add(transferId);
+        logEvent(`[SettlementBloc] SettlementRecorded(${transferId}) [droppable()] -> Drift tx`);
+        showToast(state.lang === 'en' ? 'Settlement recorded in Drift!' : 'تم تسجيل السداد بنجاح!');
+      }
+      renderPhone();
+    }
+
+    function openShareModal() {
+      const t = i18n[state.lang];
+      const modal = document.getElementById('share-modal');
+      document.getElementById('modal-title').textContent = t.shareModalTitle;
+      document.getElementById('modal-pdf-btn').textContent = t.exportPdf;
+      document.getElementById('modal-img-btn').textContent = t.shareImg;
+      const rows = t.simplifiedTransfers.map((tr) => {
+        const fromM = state.members.find((m) => m.id === tr.from);
+        const toM = state.members.find((m) => m.id === tr.to);
+        return `<div class="flex justify-between"><span>${fromM[state.lang]} → ${toM[state.lang]}</span><span class="font-mono font-bold">${formatMoney(tr.minor)}</span></div>`;
+      }).join('');
+      document.getElementById('modal-card-body').innerHTML = `
+        <div class="font-bold text-sm">Smart Split · ${t.groups[0].name}</div>
+        <div class="space-y-1 pt-1">${rows}</div>
+        <div class="pt-1 border-t text-xs opacity-80" style="border-color: var(--p-border);">${t.savingsBadge}</div>
+      `;
+      modal.classList.remove('hidden');
+      logEvent('[ExportSummaryCubit] Preview opened');
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    function triggerShareToast(kind) {
+      closeShareModal();
+      logEvent(`[ExportSummaryCubit] Exported ${kind.toUpperCase()} -> share_plus`);
+      showToast(kind === 'pdf'
+        ? (state.lang === 'en' ? 'Generated bilingual RTL/LTR PDF!' : 'تم إنشاء ملف PDF ثنائي اللغة!')
+        : (state.lang === 'en' ? 'Captured RepaintBoundary PNG for WhatsApp!' : 'تم تجهيز الصورة للمشاركة على واتساب!'));
+    }
+
+    // Drag & Drop handlers for Screen 3
+    function onDragStartItem(ev, itemId) {
+      state.draggedItemId = itemId;
+      ev.dataTransfer.setData('text/plain', itemId);
+    }
+    function onDragOverMember(ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.add('drop-active');
+    }
+    function onDragLeaveMember(ev) {
+      ev.currentTarget.classList.remove('drop-active');
+    }
+    function onDropOnMember(ev, memberId) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drop-active');
+      const itemId = ev.dataTransfer.getData('text/plain') || state.draggedItemId;
+      if (itemId) {
+        const item = state.receiptItems.find((x) => x.id === itemId);
+        if (item) {
+          item.assignees.add(memberId);
+          state.selectedMemberId = memberId;
+          logEvent(`[SplitCanvasBloc] DragDrop(${itemId} -> ${memberId})`);
+          renderPhone();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. SCREEN RENDERERS
+    // =========================================================================
+    function renderScreen0(t) {
+      const groupCards = t.groups.map((g, idx) => {
+        const badgeColor = g.positive ? 'var(--p-owed)' : 'var(--p-debt)';
+        const badgePrefix = g.positive ? '+' : '-';
+        const syncColor = (state.offline || g.pending) ? 'var(--p-warn)' : 'var(--p-owed)';
+        const syncText = (state.offline || g.pending) ? t.queued : t.synced;
+        return `
+          <button type="button" onclick="setScreen(${idx === 1 ? 2 : 1})"
+            class="w-full text-start rounded-2xl p-3.5 transition active:scale-[0.99] cursor-pointer flex items-center justify-between gap-2"
+            style="background: var(--p-surface); border: 1px solid var(--p-border);">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm truncate">${g.name}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium"
+                  style="background: var(--p-surface-var); color: ${syncColor};">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background:${syncColor}"></span>
+                  ${syncText}
+                </span>
+              </div>
+              <div class="text-xs" style="color: var(--p-muted);">${g.sub}</div>
+            </div>
+            <div class="text-end shrink-0">
+              <div class="font-mono font-bold text-sm" style="color: ${badgeColor};">
+                ${badgePrefix}${formatMoney(g.balanceMinor)}
+              </div>
+              <div class="text-xs" style="color: var(--p-muted);">${g.positive ? t.owedToYou : t.youOwe}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold" style="color: var(--p-primary);">Smart Split</div>
+            <h2 class="text-lg font-bold">${t.screens[0]}</h2>
+          </div>
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs text-white"
+            style="background: var(--p-primary);">
+            ${state.lang === 'en' ? 'IS' : 'إس'}
+          </div>
+        </div>
+
+        <!-- Hero Net Balance Card -->
+        <div class="rounded-2xl p-4 text-white space-y-3 shadow-md"
+          style="background: linear-gradient(135deg, #059669 0%, #0D9488 100%);">
+          <div class="text-xs opacity-90">${t.netOwedTitle}</div>
+          <div class="text-2xl font-bold font-mono">+${formatMoney(160000)}</div>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+            <div class="rounded-xl p-2 bg-white/15">
+              <div class="opacity-85">${t.owedToYou}</div>
+              <div class="font-mono font-bold text-sm">+${formatMoney(191000)}</div>
+            </div>
+            <div class="rounded-xl p-2 bg-white/15">
+              <div class="opacity-85">${t.youOwe}</div>
+              <div class="font-mono font-bold text-sm">-${formatMoney(31000)}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="setScreen(2)"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5 cursor-pointer"
+            style="background: var(--p-primary);">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M7 12h10"/></svg>
+            <span>${t.scanCta}</span>
+          </button>
+          <button type="button" onclick="setScreen(3)"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+            style="background: var(--p-surface); border: 1px solid var(--p-border); color: var(--p-text);">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+            <span>${t.settleCta}</span>
+          </button>
+        </div>
+
+        <div class="text-xs font-bold pt-1" style="color: var(--p-muted);">${t.activeGroups}</div>
+        <div class="space-y-2.5">${groupCards}</div>
+      `;
+    }
+
+    function renderScreen1(t) {
+      const expenseList = [
+        { title: state.lang === 'en' ? 'Zooba Zamalek (AI Receipt)' : 'زوبا الزمالك (فاتورة AI)', by: state.members[0][state.lang], minor: 103950, screen: 2 },
+        { title: state.lang === 'en' ? 'Blue Lagoon Camp' : 'كامب بلو لاجون', by: state.members[0][state.lang], minor: 240000, screen: 3 },
+        { title: state.lang === 'en' ? 'GoBus Tickets (x4)' : 'تذاكر جوباص (×٤)', by: state.members[1][state.lang], minor: 160000, screen: 3 }
+      ];
+      const memberBalances = [
+        { m: state.members[0], net: 113500 },
+        { m: state.members[1], net: -48500 },
+        { m: state.members[2], net: -42500 },
+        { m: state.members[3], net: -22500 }
+      ];
+
+      const bodyHtml = state.detailTab === 'expenses'
+        ? expenseList.map((e) => `
+            <button type="button" onclick="setScreen(${e.screen})"
+              class="w-full text-start rounded-2xl p-3 flex items-center justify-between gap-2 cursor-pointer"
+              style="background: var(--p-surface); border: 1px solid var(--p-border);">
+              <div class="min-w-0">
+                <div class="font-bold text-sm truncate">${e.title}</div>
+                <div class="text-xs" style="color: var(--p-muted);">${state.lang === 'en' ? 'Paid by' : 'دفعها'} ${e.by}</div>
+              </div>
+              <div class="font-mono font-bold text-sm shrink-0" style="color: var(--p-primary);">${formatMoney(e.minor)}</div>
+            </button>
+          `).join('')
+        : memberBalances.map((row) => {
+            const pos = row.net >= 0;
+            const pct = Math.min(100, Math.round((Math.abs(row.net) / 113500) * 100));
+            return `
+              <div class="rounded-2xl p-3 space-y-1.5" style="background: var(--p-surface); border: 1px solid var(--p-border);">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span>${row.m[state.lang]}</span>
+                  <span class="font-mono" style="color: ${pos ? 'var(--p-owed)' : 'var(--p-debt)'};">
+                    ${pos ? '+' : ''}${formatMoney(row.net)}
+                  </span>
+                </div>
+                <div class="h-2 rounded-full overflow-hidden" style="background: var(--p-surface-var);">
+                  <div class="h-full rounded-full" style="width:${pct}%; background:${pos ? 'var(--p-owed)' : 'var(--p-debt)'}"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="rounded-2xl p-3.5 space-y-2" style="background: var(--p-surface); border: 1px solid var(--p-border);">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold truncate">${t.groups[0].name}</h2>
+            <span class="px-2 py-0.5 rounded-full text-xs font-mono font-semibold"
+              style="background: var(--p-primary-soft); color: var(--p-primary-text);">${t.inviteCode}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${state.members.map((m) => `
+              <span class="w-7 h-7 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:${m.color}">
+                ${state.lang === 'en' ? m.initEn : m.initAr}
+              </span>
+            `).join('')}
+            <span class="text-xs px-1" style="color: var(--p-muted);">4 ${t.membersLabel}</span>
+          </div>
+        </div>
+
+        <!-- Segmented Tab Switch -->
+        <div class="grid grid-cols-2 p-1 rounded-xl text-xs font-bold" style="background: var(--p-surface-var);">
+          <button type="button" onclick="setDetailTab('expenses')"
+            class="py-1.5 rounded-lg cursor-pointer transition"
+            style="${state.detailTab === 'expenses' ? 'background: var(--p-surface); color: var(--p-primary);' : 'color: var(--p-muted);'}">
+            ${t.expensesTab}
+          </button>
+          <button type="button" onclick="setDetailTab('balances')"
+            class="py-1.5 rounded-lg cursor-pointer transition"
+            style="${state.detailTab === 'balances' ? 'background: var(--p-surface); color: var(--p-primary);' : 'color: var(--p-muted);'}">
+            ${t.balancesTab}
+          </button>
+        </div>
+
+        <div class="space-y-2">${bodyHtml}</div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="setScreen(2)"
+            class="py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+            style="background: var(--p-primary);">${t.scanCta}</button>
+          <button type="button" onclick="setScreen(3)"
+            class="py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+            style="background: var(--p-secondary);">${t.settleCta}</button>
+        </div>
+      `;
+    }
+
+    function renderScreen2(t) {
+      const calc = computeSplitTotals();
+
+      const memberPills = state.members.map((m) => {
+        const selected = state.selectedMemberId === m.id;
+        return `
+          <button type="button"
+            onclick="selectMember('${m.id}')"
+            ondragover="onDragOverMember(event)"
+            ondragleave="onDragLeaveMember(event)"
+            ondrop="onDropOnMember(event, '${m.id}')"
+            class="rounded-xl p-2 text-center transition cursor-pointer flex flex-col items-center gap-1"
+            style="background: ${selected ? 'var(--p-primary-soft)' : 'var(--p-surface)'}; border: 2px solid ${selected ? 'var(--p-primary)' : 'var(--p-border)'};">
+            <span class="w-7 h-7 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:${m.color}">
+              ${state.lang === 'en' ? m.initEn : m.initAr}
+            </span>
+            <span class="text-xs font-bold truncate w-full">${m[state.lang]}</span>
+            <span class="text-xs font-mono font-semibold" style="color: var(--p-primary);">${formatMoney(calc.totals[m.id])}</span>
+          </button>
+        `;
+      }).join('');
+
+      const itemRows = state.receiptItems.map((item) => {
+        const activeForSelected = item.assignees.has(state.selectedMemberId);
+        const badges = state.members
+          .filter((m) => item.assignees.has(m.id))
+          .map((m) => `<span class="px-1.5 py-0.5 rounded-md text-xs font-bold text-white" style="background:${m.color}">${state.lang === 'en' ? m.initEn : m.initAr}</span>`)
+          .join('');
+        return `
+          <div draggable="true" ondragstart="onDragStartItem(event, '${item.id}')"
+            class="rounded-xl p-2.5 space-y-1.5 cursor-grab active:cursor-grabbing"
+            style="background: var(--p-surface); border: 1.5px solid ${activeForSelected ? 'var(--p-primary)' : 'var(--p-border)'};">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="toggleItemMember('${item.id}', '${state.selectedMemberId}')"
+                class="text-start font-bold text-xs flex-1 cursor-pointer">
+                ${item[state.lang]}
+              </button>
+              <span class="font-mono font-bold text-xs shrink-0">${formatMoney(item.minor)}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1">
+                ${badges || `<span class="text-xs font-semibold" style="color:var(--p-debt)">${state.lang === 'en' ? 'Unassigned' : 'غير معيّن'}</span>`}
+              </div>
+              <button type="button" onclick="splitItemAll('${item.id}')"
+                class="px-2 py-0.5 rounded-lg text-xs font-semibold cursor-pointer shrink-0"
+                style="background: var(--p-surface-var); color: var(--p-muted);">
+                ${t.splitAll}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <!-- AI Edge Function Banner -->
+        <div class="rounded-2xl p-3 relative overflow-hidden"
+          style="background: var(--p-primary-soft); border: 1px solid var(--p-border);">
+          ${state.scanningAnim ? '<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent scan-shimmer"></div>' : ''}
+          <div class="flex items-center justify-between gap-2 relative">
+            <span class="text-xs font-bold" style="color: var(--p-primary-text);">${t.aiBanner}</span>
+            <button type="button" onclick="triggerRescanDemo()"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-white cursor-pointer shrink-0"
+              style="background: var(--p-primary);">
+              ${t.rescan}
+            </button>
+          </div>
+        </div>
+
+        <div class="text-xs" style="color: var(--p-muted);">${t.tapOrDragHint}</div>
+
+        <!-- 4 Member Drop Targets -->
+        <div class="grid grid-cols-4 gap-1.5">${memberPills}</div>
+
+        <!-- Line Items -->
+        <div class="space-y-2">${itemRows}</div>
+
+        <!-- Tax & Service Proportional Toggles + Live Invariant -->
+        <div class="rounded-2xl p-3 space-y-2 text-xs" style="background: var(--p-surface); border: 1px solid var(--p-border);">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleTax('vat')"
+              class="flex-1 py-1.5 px-2 rounded-lg font-semibold cursor-pointer"
+              style="background: ${state.includeVat ? 'var(--p-primary-soft)' : 'var(--p-surface-var)'}; color: ${state.includeVat ? 'var(--p-primary-text)' : 'var(--p-muted)'};">
+              ${state.includeVat ? '✓ ' : ''}${t.vatToggle} (${formatMoney(calc.vatMinor)})
+            </button>
+            <button type="button" onclick="toggleTax('service')"
+              class="flex-1 py-1.5 px-2 rounded-lg font-semibold cursor-pointer"
+              style="background: ${state.includeService ? 'var(--p-primary-soft)' : 'var(--p-surface-var)'}; color: ${state.includeService ? 'var(--p-primary-text)' : 'var(--p-muted)'};">
+              ${state.includeService ? '✓ ' : ''}${t.serviceToggle} (${formatMoney(calc.serviceMinor)})
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between font-bold text-sm pt-1 border-t" style="border-color: var(--p-border);">
+            <span>${t.receiptTotal}</span>
+            <span class="font-mono">${formatMoney(calc.grandTotal)}</span>
+          </div>
+
+          <div class="rounded-xl p-2 font-semibold text-xs text-center"
+            style="background: ${calc.unassignedCount === 0 ? 'var(--p-primary-soft)' : 'var(--p-debt-soft)'}; color: ${calc.unassignedCount === 0 ? 'var(--p-primary-text)' : 'var(--p-debt)'};">
+            ${calc.unassignedCount === 0 ? t.invariantOk : t.invariantWarn}
+          </div>
+
+          <button type="button" onclick="commitSplit()"
+            class="w-full py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+            style="background: var(--p-primary);">
+            ${t.saveSplitBtn}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderScreen3(t) {
+      const list = state.simplifiedMode ? t.simplifiedTransfers : t.rawTransfers;
+      const cards = list.map((tr) => {
+        const fromM = state.members.find((m) => m.id === tr.from);
+        const toM = state.members.find((m) => m.id === tr.to);
+        const isSettled = state.settledIds.has(tr.id);
+        return `
+          <div class="rounded-2xl p-3 flex items-center justify-between gap-2"
+            style="background: var(--p-surface); border: 1px solid var(--p-border); opacity: ${isSettled ? '0.65' : '1'};">
+            <div class="min-w-0 space-y-0.5">
+              <div class="text-xs font-bold truncate">
+                ${fromM[state.lang]} <span style="color: var(--p-muted);">${t.pays}</span> ${toM[state.lang]}
+              </div>
+              <div class="font-mono font-bold text-sm" style="color: ${isSettled ? 'var(--p-owed)' : 'var(--p-debt)'};">
+                ${formatMoney(tr.minor)}
+              </div>
+            </div>
+            <button type="button" onclick="markSettled('${tr.id}')"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer shrink-0"
+              style="background: ${isSettled ? 'var(--p-primary-soft)' : 'var(--p-primary)'}; color: ${isSettled ? 'var(--p-primary-text)' : '#FFFFFF'};">
+              ${isSettled ? t.settledBadge : t.markSettled}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <h2 class="text-base font-bold">${t.screens[3]}</h2>
+
+        <!-- Before / After Min Cash Flow Toggle -->
+        <div class="grid grid-cols-2 p-1 rounded-xl text-xs font-bold" style="background: var(--p-surface-var);">
+          <button type="button" onclick="toggleSettlementMode(false)"
+            class="py-1.5 rounded-lg cursor-pointer"
+            style="${!state.simplifiedMode ? 'background: var(--p-surface); color: var(--p-debt);' : 'color: var(--p-muted);'}">
+            ${t.rawDebts}
+          </button>
+          <button type="button" onclick="toggleSettlementMode(true)"
+            class="py-1.5 rounded-lg cursor-pointer"
+            style="${state.simplifiedMode ? 'background: var(--p-surface); color: var(--p-primary);' : 'color: var(--p-muted);'}">
+            ${t.simplifiedDebts}
+          </button>
+        </div>
+
+        <div class="rounded-xl px-3 py-2 text-xs font-semibold text-center"
+          style="background: var(--p-primary-soft); color: var(--p-primary-text);">
+          ${t.savingsBadge}
+        </div>
+
+        <div class="space-y-2">${cards}</div>
+
+        <button type="button" onclick="openShareModal()"
+          class="w-full py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer"
+          style="background: var(--p-secondary);">
+          ${t.previewCardBtn}
+        </button>
+      `;
+    }
+
+    function renderScreen4(t) {
+      const cats = [
+        { label: t.catFood, pct: 42, color: '#059669', minor: 211680 },
+        { label: t.catStay, pct: 30, color: '#0D9488', minor: 151200 },
+        { label: t.catRide, pct: 18, color: '#6366F1', minor: 90720 },
+        { label: t.catFun, pct: 10, color: '#D97706', minor: 50400 }
+      ];
+      // Build SVG Donut arcs (circumference = 2 * pi * 42 = 263.89)
+      const C = 263.89;
+      let offset = 0;
+      const arcs = cats.map((c) => {
+        const len = (c.pct / 100) * C;
+        const svg = `<circle cx="60" cy="60" r="42" fill="none" stroke="${c.color}" stroke-width="16"
+          stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
+        offset += len;
+        return svg;
+      }).join('');
+
+      const memberBars = [
+        { m: state.members[0], paidPct: 92, fairPct: 55 },
+        { m: state.members[1], paidPct: 58, fairPct: 55 },
+        { m: state.members[2], paidPct: 32, fairPct: 55 },
+        { m: state.members[3], paidPct: 24, fairPct: 55 }
+      ].map((r) => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-semibold">
+            <span>${r.m[state.lang]}</span>
+            <span class="font-mono">${r.paidPct}%</span>
+          </div>
+          <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--p-surface-var);">
+            <div class="h-full rounded-full" style="width:${r.paidPct}%; background:${r.m.color}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold">${t.analyticsTitle}</h2>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold"
+            style="background: var(--p-primary-soft); color: var(--p-primary-text);">
+            ${t.topSpender}: ${state.members[0][state.lang]}
+          </span>
+        </div>
+
+        <!-- Category Donut Card -->
+        <div class="rounded-2xl p-3.5 space-y-3" style="background: var(--p-surface); border: 1px solid var(--p-border);">
+          <div class="text-xs font-bold" style="color: var(--p-muted);">${t.byCategory}</div>
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0 -rotate-90">
+              ${arcs}
+              <g class="rotate-90 origin-center">
+                <text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">5,040</text>
+              </g>
+            </svg>
+            <div class="flex-1 space-y-1.5 text-xs">
+              ${cats.map((c) => `
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+                    <span class="truncate">${c.label}</span>
+                  </div>
+                  <span class="font-mono font-bold">${c.pct}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Member Contribution Bars -->
+        <div class="rounded-2xl p-3.5 space-y-2.5" style="background: var(--p-surface); border: 1px solid var(--p-border);">
+          <div class="text-xs font-bold" style="color: var(--p-muted);">${t.memberContrib}</div>
+          ${memberBars}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MAIN RENDER ORCHESTRATOR
+    // =========================================================================
+    function renderPhone() {
+      const t = i18n[state.lang];
+      const vp = document.getElementById('phone-viewport');
+      vp.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
+      vp.classList.remove('phone-light', 'phone-dark');
+      vp.classList.add(state.phoneTheme === 'light' ? 'phone-light' : 'phone-dark');
+
+      const offlineBanner = document.getElementById('offline-banner');
+      const syncDot = document.getElementById('status-sync-dot');
+      const netLabel = document.getElementById('status-net-label');
+      if (state.offline) {
+        offlineBanner.classList.remove('hidden');
+        document.getElementById('offline-banner-text').textContent = t.offlineMsg;
+        document.getElementById('offline-retry-text').textContent = t.syncBtn;
+        syncDot.className = 'inline-block w-2 h-2 rounded-full bg-amber-500';
+        netLabel.textContent = 'Offline';
+      } else {
+        offlineBanner.classList.add('hidden');
+        syncDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
+        netLabel.textContent = '5G';
+      }
+
+      const content = document.getElementById('phone-content');
+      if (state.screen === 0) content.innerHTML = renderScreen0(t);
+      else if (state.screen === 1) content.innerHTML = renderScreen1(t);
+      else if (state.screen === 2) content.innerHTML = renderScreen2(t);
+      else if (state.screen === 3) content.innerHTML = renderScreen3(t);
+      else content.innerHTML = renderScreen4(t);
+
+      // Bottom Nav Icons
+      const navIcons = [
+        '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+        '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/>',
+        '<path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M7 12h10"/>',
+        '<path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>',
+        '<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>'
+      ];
+      document.getElementById('phone-bottom-nav').innerHTML = t.screens.map((label, idx) => {
+        const active = state.screen === idx;
+        return `
+          <button type="button" onclick="setScreen(${idx})"
+            class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl cursor-pointer"
+            style="color: ${active ? 'var(--p-primary)' : 'var(--p-muted)'};">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${navIcons[idx]}</svg>
+            <span class="text-xs font-semibold truncate max-w-[66px]">${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderInspector() {
+      const spec = inspectorSpecs[state.screen];
+      document.getElementById('insp-title').textContent = spec.title;
+      document.getElementById('insp-phase-badge').textContent = spec.phase;
+      document.getElementById('insp-bloc').textContent = spec.bloc;
+      document.getElementById('insp-concurrency').textContent = spec.concurrency;
+      document.getElementById('insp-domain').textContent = spec.domain;
+      document.getElementById('insp-solid').textContent = spec.solid;
+      document.getElementById('insp-data').textContent = spec.data;
+
+      document.getElementById('bloc-event-log').innerHTML = state.eventLogs.length
+        ? state.eventLogs.map((l) => `<div class="text-[var(--foreground)]">${l}</div>`).join('')
+        : '<div class="text-[var(--muted-foreground)]">No events yet. Interact with the phone UI.</div>';
+    }
+
+    function renderHeaderControls() {
+      const t = i18n[state.lang];
+      document.getElementById('btn-lang').textContent = state.lang === 'en' ? 'Language: EN (LTR)' : 'اللغة: عربي (RTL)';
+      document.getElementById('btn-theme').textContent = state.phoneTheme === 'light' ? 'Phone: Light Mode' : 'Phone: Dark Mode';
+      document.getElementById('btn-net').textContent = state.offline ? 'Network: Offline (2 Queued)' : 'Network: Online (Synced)';
+
+      document.getElementById('screen-pills').innerHTML = t.screens.map((name, idx) => {
+        const active = state.screen === idx;
+        return `
+          <button type="button" onclick="setScreen(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer border transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'}">
+            ${idx + 1}. ${name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function render() {
+      renderHeaderControls();
+      renderPhone();
+      renderInspector();
+    }
+
+    render();
+  </script>
+</body>
+</html>
