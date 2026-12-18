@@ -12,12 +12,120 @@
   "themeLight": "الوضع الفاتح",
   "themeDark": "الوضع الداكن",
   "languageToggle": "English",
-  "phase1StatusTitle": "المرحلة ١: الأساس والمحرك المالي",
-  "phase1StatusSubtitle": "دقة Money الصحيحة · Largest Remainder · Minimum Cash Flow",
-  "invariantVerified": "تم التحقق: صفر فرق قروش (0.00)",
-  "sampleSimplificationTitle": "عرض حي لتصفية الديون",
-  "sampleSimplificationSubtitle": "تقليص تحويلات ٤ أعضاء لأقل عدد ممكن",
+  "activeGroups": "المجموعات النشطة",
+  "createGroup": "إنشاء مجموعة",
+  "loadDemoTrip": "تحميل رحلة تجريبية",
+  "emptyGroupsTitle": "لا توجد مجموعات بعد",
+  "emptyGroupsSubtitle": "أنشئ مجموعة مصاريف أو حمّل رحلة دهب التجريبية لاستعراض تصفية الديون.",
+  "pendingSyncCount": "{count} في الانتظار",
+  "@pendingSyncCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncedLabel": "محفوظ محلياً",
+  "membersCount": "{count} أعضاء",
+  "@membersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesCount": "{count} مصاريف",
+  "@expensesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupNameLabel": "اسم المجموعة",
+  "currencyLabel": "العملة",
+  "yourNameLabel": "اسمك",
+  "otherMembersHint": "أسماء الأعضاء الآخرين (مفصولة بفاصلة، مثل: عمر، سارة)",
+  "create": "إنشاء",
+  "cancel": "إلغاء",
+  "deleteGroup": "حذف المجموعة",
+  "expensesTab": "المصاريف",
+  "balancesTab": "الأرصدة",
+  "inviteCodeLabel": "الدعوة: {code}",
+  "@inviteCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "addExpense": "إضافة مصروف",
+  "addMember": "إضافة عضو",
+  "memberNameLabel": "اسم العضو",
+  "paidByLabel": "دفعها {name}",
+  "@paidByLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noExpensesYet": "لا توجد مصاريف بعد. أضف مصروفاً يدوياً أو امسح فاتورة.",
+  "deleteExpense": "حذف المصروف",
+  "expenseTitleLabel": "عنوان المصروف",
+  "amountLabel": "المبلغ ({currency})",
+  "@amountLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryLabel": "الفئة",
+  "paidByFieldLabel": "من دفع؟",
+  "splitTypeLabel": "طريقة التقسيم",
+  "splitEqual": "بالتساوي",
+  "splitExact": "مبالغ محددة",
+  "splitPercentage": "نسب ٪",
+  "saveExpense": "حفظ المصروف",
+  "catFood": "طعام",
+  "catAccommodation": "إقامة",
+  "catTransport": "مواصلات",
+  "catActivities": "أنشطة",
+  "catUtilities": "فواتير",
+  "catOther": "أخرى",
+  "rawDebtsLabel": "قبل التبسيط ({count})",
+  "@rawDebtsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "simplifiedDebtsLabel": "بعد التبسيط ({count})",
+  "@simplifiedDebtsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transfersReducedBadge": "تقليل التحويلات {percent}٪ بخوارزمية Minimum Cash Flow",
+  "@transfersReducedBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "markSettled": "تأكيد السداد",
+  "settledHistoryTitle": "سجل التسويات",
+  "allSettledTitle": "الحسابات متصفية بالكامل!",
+  "allSettledSubtitle": "صافي رصيد كل عضو في المجموعة يساوي صفراً.",
+  "settlementRecorded": "تم حفظ التسوية محلياً في Drift",
   "paysLabel": "يحوّل إلى",
+  "totalSpentLabel": "إجمالي الصرف",
+  "groupNotFound": "المجموعة غير موجودة",
   "routePlaceholderTitle": "قريباً في المرحلة القادمة",
   "backToDashboard": "العودة للرئيسية"
 }

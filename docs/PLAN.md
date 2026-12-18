@@ -251,7 +251,7 @@ Establish the clean architecture skeleton, Material 3 bilingual design system (m
 
 ### Phase 2: Offline-First Local Engine (Drift SQLite + BLoC/Cubit)
 
-**Status:** `[ ] Not Started`
+**Status:** `[x] Completed`
 
 #### 2.1 Goal & Portfolio Value
 Deliver a complete, usable offline-first app backed by Drift SQLite with reactive UI streams, manual expense splitting, live group balances, and smart debt settlement (matching Prototype Screens 1, 2, and 4).
@@ -285,13 +285,13 @@ All IDs are `TextColumn` (client-generated UUID v4). All monetary fields are `In
 - `SettlementBloc`: `SettlementWatchStarted(groupId)`, `SettlementViewModeToggled(showSimplified)`, `SettlementRecorded(from, to, amount)` (`droppable()`).
 
 #### 2.4 Agent Execution Checklist
-- [ ] Define all 7 Drift tables and 4 DAOs (`GroupsDao`, `ExpensesDao`, `SettlementsDao`, `SyncOutboxDao`) and run `build_runner`.
-- [ ] Implement Domain Entities, Repository interfaces, and UseCases for Groups, Expenses, and Settlements.
-- [ ] Implement Data Mappers & RepositoryImpls ensuring atomic Drift transactions (`entity write + sync_outbox enqueue`).
-- [ ] Write in-memory Drift DAO tests (`NativeDatabase.memory()`).
-- [ ] Implement `GroupsListBloc`, `GroupDetailBloc`, `AddExpenseBloc`, `SettlementBloc`, and `GroupFilterCubit` + `bloc_test` suites.
-- [ ] Build UI Pages (`GroupsDashboardPage`, `GroupDetailPage`, `AddExpenseBottomSheet`, `SettlementPage`) matching Prototype Screens 1, 2, and 4 using `const` widgets and `EdgeInsetsDirectional`.
-- [ ] Write LTR & RTL Widget tests for Dashboard, Group Detail, and Settlement pages.
+- [x] Define all 7 Drift tables and 4 DAOs (`GroupsDao`, `ExpensesDao`, `SettlementsDao`, `SyncOutboxDao`) and run `build_runner`.
+- [x] Implement Domain Entities, Repository interfaces, and UseCases for Groups, Expenses, and Settlements.
+- [x] Implement Data Mappers & RepositoryImpls ensuring atomic Drift transactions (`entity write + sync_outbox enqueue`).
+- [x] Write in-memory Drift DAO tests (`NativeDatabase.memory()`).
+- [x] Implement `GroupsListBloc`, `GroupDetailBloc`, `AddExpenseBloc`, `SettlementBloc`, and `GroupFilterCubit` + `bloc_test` suites.
+- [x] Build UI Pages (`GroupsDashboardPage`, `GroupDetailPage`, `AddExpenseBottomSheet`, `SettlementPage`) matching Prototype Screens 1, 2, and 4 using `const` widgets and `EdgeInsetsDirectional`.
+- [x] Write LTR & RTL Widget tests for Dashboard, Group Detail, and Settlement pages.
 
 #### 2.5 Testing & Verification Plan
 - `test/features/groups/data/groups_dao_test.dart`: reactive `watchGroups()` emits on insert/soft-delete; `sync_outbox` row created atomically inside same transaction.

@@ -12,12 +12,120 @@
   "themeLight": "Light Mode",
   "themeDark": "Dark Mode",
   "languageToggle": "العربية",
-  "phase1StatusTitle": "Phase 1: Foundation & Financial Core",
-  "phase1StatusSubtitle": "Pure Dart Money · Largest Remainder · Minimum Cash Flow",
-  "invariantVerified": "Invariant Verified: 0.00 minor-unit drift",
-  "sampleSimplificationTitle": "Live Debt Simplification Demo",
-  "sampleSimplificationSubtitle": "4 members reduced to minimum transfers",
+  "activeGroups": "Active Groups",
+  "createGroup": "Create Group",
+  "loadDemoTrip": "Load Sample Trip",
+  "emptyGroupsTitle": "No groups yet",
+  "emptyGroupsSubtitle": "Create an expense group or load the sample Dahab trip to explore live debt simplification.",
+  "pendingSyncCount": "{count} queued",
+  "@pendingSyncCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncedLabel": "Local SSOT",
+  "membersCount": "{count} members",
+  "@membersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesCount": "{count} expenses",
+  "@expensesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupNameLabel": "Group Name",
+  "currencyLabel": "Currency",
+  "yourNameLabel": "Your Name",
+  "otherMembersHint": "Other members (comma-separated, e.g. Omar, Sara)",
+  "create": "Create",
+  "cancel": "Cancel",
+  "deleteGroup": "Delete Group",
+  "expensesTab": "Expenses",
+  "balancesTab": "Balances",
+  "inviteCodeLabel": "Invite: {code}",
+  "@inviteCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "addExpense": "Add Expense",
+  "addMember": "Add Member",
+  "memberNameLabel": "Member Name",
+  "paidByLabel": "Paid by {name}",
+  "@paidByLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noExpensesYet": "No expenses recorded yet. Add one manually or scan a receipt.",
+  "deleteExpense": "Delete Expense",
+  "expenseTitleLabel": "Expense Title",
+  "amountLabel": "Amount ({currency})",
+  "@amountLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryLabel": "Category",
+  "paidByFieldLabel": "Paid By",
+  "splitTypeLabel": "Split Method",
+  "splitEqual": "Equal",
+  "splitExact": "Exact",
+  "splitPercentage": "Percent %",
+  "saveExpense": "Save Expense",
+  "catFood": "Food",
+  "catAccommodation": "Stay",
+  "catTransport": "Transport",
+  "catActivities": "Activities",
+  "catUtilities": "Bills",
+  "catOther": "Other",
+  "rawDebtsLabel": "Raw ({count})",
+  "@rawDebtsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "simplifiedDebtsLabel": "Simplified ({count})",
+  "@simplifiedDebtsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transfersReducedBadge": "{percent}% fewer transfers via Minimum Cash Flow",
+  "@transfersReducedBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "markSettled": "Mark Settled",
+  "settledHistoryTitle": "Recorded Settlements",
+  "allSettledTitle": "All Settled Up!",
+  "allSettledSubtitle": "Every member's net balance in this group is zero.",
+  "settlementRecorded": "Settlement saved locally in Drift",
   "paysLabel": "pays",
+  "totalSpentLabel": "Total spent",
+  "groupNotFound": "Group not found",
   "routePlaceholderTitle": "Coming in Upcoming Phase",
   "backToDashboard": "Back to Dashboard"
 }

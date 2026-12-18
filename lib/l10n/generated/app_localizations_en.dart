@@ -47,24 +47,179 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageToggle => 'العربية';
 
   @override
-  String get phase1StatusTitle => 'Phase 1: Foundation & Financial Core';
+  String get activeGroups => 'Active Groups';
 
   @override
-  String get phase1StatusSubtitle =>
-      'Pure Dart Money · Largest Remainder · Minimum Cash Flow';
+  String get createGroup => 'Create Group';
 
   @override
-  String get invariantVerified => 'Invariant Verified: 0.00 minor-unit drift';
+  String get loadDemoTrip => 'Load Sample Trip';
 
   @override
-  String get sampleSimplificationTitle => 'Live Debt Simplification Demo';
+  String get emptyGroupsTitle => 'No groups yet';
 
   @override
-  String get sampleSimplificationSubtitle =>
-      '4 members reduced to minimum transfers';
+  String get emptyGroupsSubtitle =>
+      'Create an expense group or load the sample Dahab trip to explore live debt simplification.';
+
+  @override
+  String pendingSyncCount(int count) {
+    return '$count queued';
+  }
+
+  @override
+  String get syncedLabel => 'Local SSOT';
+
+  @override
+  String membersCount(int count) {
+    return '$count members';
+  }
+
+  @override
+  String expensesCount(int count) {
+    return '$count expenses';
+  }
+
+  @override
+  String get groupNameLabel => 'Group Name';
+
+  @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get yourNameLabel => 'Your Name';
+
+  @override
+  String get otherMembersHint =>
+      'Other members (comma-separated, e.g. Omar, Sara)';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteGroup => 'Delete Group';
+
+  @override
+  String get expensesTab => 'Expenses';
+
+  @override
+  String get balancesTab => 'Balances';
+
+  @override
+  String inviteCodeLabel(String code) {
+    return 'Invite: $code';
+  }
+
+  @override
+  String get addExpense => 'Add Expense';
+
+  @override
+  String get addMember => 'Add Member';
+
+  @override
+  String get memberNameLabel => 'Member Name';
+
+  @override
+  String paidByLabel(String name) {
+    return 'Paid by $name';
+  }
+
+  @override
+  String get noExpensesYet =>
+      'No expenses recorded yet. Add one manually or scan a receipt.';
+
+  @override
+  String get deleteExpense => 'Delete Expense';
+
+  @override
+  String get expenseTitleLabel => 'Expense Title';
+
+  @override
+  String amountLabel(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get paidByFieldLabel => 'Paid By';
+
+  @override
+  String get splitTypeLabel => 'Split Method';
+
+  @override
+  String get splitEqual => 'Equal';
+
+  @override
+  String get splitExact => 'Exact';
+
+  @override
+  String get splitPercentage => 'Percent %';
+
+  @override
+  String get saveExpense => 'Save Expense';
+
+  @override
+  String get catFood => 'Food';
+
+  @override
+  String get catAccommodation => 'Stay';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catActivities => 'Activities';
+
+  @override
+  String get catUtilities => 'Bills';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String rawDebtsLabel(int count) {
+    return 'Raw ($count)';
+  }
+
+  @override
+  String simplifiedDebtsLabel(int count) {
+    return 'Simplified ($count)';
+  }
+
+  @override
+  String transfersReducedBadge(int percent) {
+    return '$percent% fewer transfers via Minimum Cash Flow';
+  }
+
+  @override
+  String get markSettled => 'Mark Settled';
+
+  @override
+  String get settledHistoryTitle => 'Recorded Settlements';
+
+  @override
+  String get allSettledTitle => 'All Settled Up!';
+
+  @override
+  String get allSettledSubtitle =>
+      'Every member\'s net balance in this group is zero.';
+
+  @override
+  String get settlementRecorded => 'Settlement saved locally in Drift';
 
   @override
   String get paysLabel => 'pays';
+
+  @override
+  String get totalSpentLabel => 'Total spent';
+
+  @override
+  String get groupNotFound => 'Group not found';
 
   @override
   String get routePlaceholderTitle => 'Coming in Upcoming Phase';

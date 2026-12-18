@@ -47,24 +47,178 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageToggle => 'English';
 
   @override
-  String get phase1StatusTitle => 'المرحلة ١: الأساس والمحرك المالي';
+  String get activeGroups => 'المجموعات النشطة';
 
   @override
-  String get phase1StatusSubtitle =>
-      'دقة Money الصحيحة · Largest Remainder · Minimum Cash Flow';
+  String get createGroup => 'إنشاء مجموعة';
 
   @override
-  String get invariantVerified => 'تم التحقق: صفر فرق قروش (0.00)';
+  String get loadDemoTrip => 'تحميل رحلة تجريبية';
 
   @override
-  String get sampleSimplificationTitle => 'عرض حي لتصفية الديون';
+  String get emptyGroupsTitle => 'لا توجد مجموعات بعد';
 
   @override
-  String get sampleSimplificationSubtitle =>
-      'تقليص تحويلات ٤ أعضاء لأقل عدد ممكن';
+  String get emptyGroupsSubtitle =>
+      'أنشئ مجموعة مصاريف أو حمّل رحلة دهب التجريبية لاستعراض تصفية الديون.';
+
+  @override
+  String pendingSyncCount(int count) {
+    return '$count في الانتظار';
+  }
+
+  @override
+  String get syncedLabel => 'محفوظ محلياً';
+
+  @override
+  String membersCount(int count) {
+    return '$count أعضاء';
+  }
+
+  @override
+  String expensesCount(int count) {
+    return '$count مصاريف';
+  }
+
+  @override
+  String get groupNameLabel => 'اسم المجموعة';
+
+  @override
+  String get currencyLabel => 'العملة';
+
+  @override
+  String get yourNameLabel => 'اسمك';
+
+  @override
+  String get otherMembersHint =>
+      'أسماء الأعضاء الآخرين (مفصولة بفاصلة، مثل: عمر، سارة)';
+
+  @override
+  String get create => 'إنشاء';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get deleteGroup => 'حذف المجموعة';
+
+  @override
+  String get expensesTab => 'المصاريف';
+
+  @override
+  String get balancesTab => 'الأرصدة';
+
+  @override
+  String inviteCodeLabel(String code) {
+    return 'الدعوة: $code';
+  }
+
+  @override
+  String get addExpense => 'إضافة مصروف';
+
+  @override
+  String get addMember => 'إضافة عضو';
+
+  @override
+  String get memberNameLabel => 'اسم العضو';
+
+  @override
+  String paidByLabel(String name) {
+    return 'دفعها $name';
+  }
+
+  @override
+  String get noExpensesYet =>
+      'لا توجد مصاريف بعد. أضف مصروفاً يدوياً أو امسح فاتورة.';
+
+  @override
+  String get deleteExpense => 'حذف المصروف';
+
+  @override
+  String get expenseTitleLabel => 'عنوان المصروف';
+
+  @override
+  String amountLabel(String currency) {
+    return 'المبلغ ($currency)';
+  }
+
+  @override
+  String get categoryLabel => 'الفئة';
+
+  @override
+  String get paidByFieldLabel => 'من دفع؟';
+
+  @override
+  String get splitTypeLabel => 'طريقة التقسيم';
+
+  @override
+  String get splitEqual => 'بالتساوي';
+
+  @override
+  String get splitExact => 'مبالغ محددة';
+
+  @override
+  String get splitPercentage => 'نسب ٪';
+
+  @override
+  String get saveExpense => 'حفظ المصروف';
+
+  @override
+  String get catFood => 'طعام';
+
+  @override
+  String get catAccommodation => 'إقامة';
+
+  @override
+  String get catTransport => 'مواصلات';
+
+  @override
+  String get catActivities => 'أنشطة';
+
+  @override
+  String get catUtilities => 'فواتير';
+
+  @override
+  String get catOther => 'أخرى';
+
+  @override
+  String rawDebtsLabel(int count) {
+    return 'قبل التبسيط ($count)';
+  }
+
+  @override
+  String simplifiedDebtsLabel(int count) {
+    return 'بعد التبسيط ($count)';
+  }
+
+  @override
+  String transfersReducedBadge(int percent) {
+    return 'تقليل التحويلات $percent٪ بخوارزمية Minimum Cash Flow';
+  }
+
+  @override
+  String get markSettled => 'تأكيد السداد';
+
+  @override
+  String get settledHistoryTitle => 'سجل التسويات';
+
+  @override
+  String get allSettledTitle => 'الحسابات متصفية بالكامل!';
+
+  @override
+  String get allSettledSubtitle => 'صافي رصيد كل عضو في المجموعة يساوي صفراً.';
+
+  @override
+  String get settlementRecorded => 'تم حفظ التسوية محلياً في Drift';
 
   @override
   String get paysLabel => 'يحوّل إلى';
+
+  @override
+  String get totalSpentLabel => 'إجمالي الصرف';
+
+  @override
+  String get groupNotFound => 'المجموعة غير موجودة';
 
   @override
   String get routePlaceholderTitle => 'قريباً في المرحلة القادمة';

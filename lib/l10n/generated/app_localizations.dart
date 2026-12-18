@@ -167,41 +167,311 @@ abstract class AppLocalizations {
   /// **'العربية'**
   String get languageToggle;
 
-  /// No description provided for @phase1StatusTitle.
+  /// No description provided for @activeGroups.
   ///
   /// In en, this message translates to:
-  /// **'Phase 1: Foundation & Financial Core'**
-  String get phase1StatusTitle;
+  /// **'Active Groups'**
+  String get activeGroups;
 
-  /// No description provided for @phase1StatusSubtitle.
+  /// No description provided for @createGroup.
   ///
   /// In en, this message translates to:
-  /// **'Pure Dart Money · Largest Remainder · Minimum Cash Flow'**
-  String get phase1StatusSubtitle;
+  /// **'Create Group'**
+  String get createGroup;
 
-  /// No description provided for @invariantVerified.
+  /// No description provided for @loadDemoTrip.
   ///
   /// In en, this message translates to:
-  /// **'Invariant Verified: 0.00 minor-unit drift'**
-  String get invariantVerified;
+  /// **'Load Sample Trip'**
+  String get loadDemoTrip;
 
-  /// No description provided for @sampleSimplificationTitle.
+  /// No description provided for @emptyGroupsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Live Debt Simplification Demo'**
-  String get sampleSimplificationTitle;
+  /// **'No groups yet'**
+  String get emptyGroupsTitle;
 
-  /// No description provided for @sampleSimplificationSubtitle.
+  /// No description provided for @emptyGroupsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'4 members reduced to minimum transfers'**
-  String get sampleSimplificationSubtitle;
+  /// **'Create an expense group or load the sample Dahab trip to explore live debt simplification.'**
+  String get emptyGroupsSubtitle;
+
+  /// No description provided for @pendingSyncCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} queued'**
+  String pendingSyncCount(int count);
+
+  /// No description provided for @syncedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Local SSOT'**
+  String get syncedLabel;
+
+  /// No description provided for @membersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String membersCount(int count);
+
+  /// No description provided for @expensesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} expenses'**
+  String expensesCount(int count);
+
+  /// No description provided for @groupNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Name'**
+  String get groupNameLabel;
+
+  /// No description provided for @currencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currencyLabel;
+
+  /// No description provided for @yourNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Name'**
+  String get yourNameLabel;
+
+  /// No description provided for @otherMembersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Other members (comma-separated, e.g. Omar, Sara)'**
+  String get otherMembersHint;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @deleteGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Group'**
+  String get deleteGroup;
+
+  /// No description provided for @expensesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesTab;
+
+  /// No description provided for @balancesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get balancesTab;
+
+  /// No description provided for @inviteCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite: {code}'**
+  String inviteCodeLabel(String code);
+
+  /// No description provided for @addExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Expense'**
+  String get addExpense;
+
+  /// No description provided for @addMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Member'**
+  String get addMember;
+
+  /// No description provided for @memberNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Member Name'**
+  String get memberNameLabel;
+
+  /// No description provided for @paidByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by {name}'**
+  String paidByLabel(String name);
+
+  /// No description provided for @noExpensesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses recorded yet. Add one manually or scan a receipt.'**
+  String get noExpensesYet;
+
+  /// No description provided for @deleteExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Expense'**
+  String get deleteExpense;
+
+  /// No description provided for @expenseTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Title'**
+  String get expenseTitleLabel;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({currency})'**
+  String amountLabel(String currency);
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @paidByFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid By'**
+  String get paidByFieldLabel;
+
+  /// No description provided for @splitTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Split Method'**
+  String get splitTypeLabel;
+
+  /// No description provided for @splitEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal'**
+  String get splitEqual;
+
+  /// No description provided for @splitExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get splitExact;
+
+  /// No description provided for @splitPercentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent %'**
+  String get splitPercentage;
+
+  /// No description provided for @saveExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Expense'**
+  String get saveExpense;
+
+  /// No description provided for @catFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get catFood;
+
+  /// No description provided for @catAccommodation.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get catAccommodation;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get catTransport;
+
+  /// No description provided for @catActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get catActivities;
+
+  /// No description provided for @catUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get catUtilities;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
+
+  /// No description provided for @rawDebtsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw ({count})'**
+  String rawDebtsLabel(int count);
+
+  /// No description provided for @simplifiedDebtsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Simplified ({count})'**
+  String simplifiedDebtsLabel(int count);
+
+  /// No description provided for @transfersReducedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% fewer transfers via Minimum Cash Flow'**
+  String transfersReducedBadge(int percent);
+
+  /// No description provided for @markSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Settled'**
+  String get markSettled;
+
+  /// No description provided for @settledHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Settlements'**
+  String get settledHistoryTitle;
+
+  /// No description provided for @allSettledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All Settled Up!'**
+  String get allSettledTitle;
+
+  /// No description provided for @allSettledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every member\'s net balance in this group is zero.'**
+  String get allSettledSubtitle;
+
+  /// No description provided for @settlementRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement saved locally in Drift'**
+  String get settlementRecorded;
 
   /// No description provided for @paysLabel.
   ///
   /// In en, this message translates to:
   /// **'pays'**
   String get paysLabel;
+
+  /// No description provided for @totalSpentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get totalSpentLabel;
+
+  /// No description provided for @groupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Group not found'**
+  String get groupNotFound;
 
   /// No description provided for @routePlaceholderTitle.
   ///
