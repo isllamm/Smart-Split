@@ -82,6 +82,28 @@ A self-contained interactive prototype covering all 5 core screens—including l
 
 ---
 
+## App Screenshots (Real iOS Simulator)
+
+Captured natively on **iPhone 16 Pro (iOS Simulator)** via [`integration_test/screenshot_showcase_test.dart`](./integration_test/screenshot_showcase_test.dart) running the real production `AppDatabase.open()` Drift SQLite stack.
+
+### English (LTR · Light Mode)
+
+| Groups Dashboard | Group Detail & Expenses | AI Split Canvas |
+| :---: | :---: | :---: |
+| <img src="./docs/screenshots/01_dashboard_en_light.png" width="240" alt="Groups Dashboard (EN Light)" /> | <img src="./docs/screenshots/02_group_detail_en_light.png" width="240" alt="Group Detail (EN Light)" /> | <img src="./docs/screenshots/03_split_canvas_en_light.png" width="240" alt="AI Split Canvas (EN Light)" /> |
+
+| Debt Simplifier & Settlements | Spending Analytics | WhatsApp / PDF Share Card |
+| :---: | :---: | :---: |
+| <img src="./docs/screenshots/04_settlements_en_light.png" width="240" alt="Debt Simplifier (EN Light)" /> | <img src="./docs/screenshots/05_analytics_en_light.png" width="240" alt="Spending Analytics (EN Light)" /> | <img src="./docs/screenshots/06_share_card_en_light.png" width="240" alt="Share Card (EN Light)" /> |
+
+### Arabic (RTL · Dark Mode)
+
+| Groups Dashboard | Bilingual AI Split Canvas | Spending Analytics |
+| :---: | :---: | :---: |
+| <img src="./docs/screenshots/07_dashboard_ar_dark.png" width="240" alt="Groups Dashboard (AR Dark)" /> | <img src="./docs/screenshots/08_split_canvas_ar_dark.png" width="240" alt="AI Split Canvas (AR Dark)" /> | <img src="./docs/screenshots/09_analytics_ar_dark.png" width="240" alt="Spending Analytics (AR Dark)" /> |
+
+---
+
 ## Portfolio Showcase & Verified Engineering Metrics
 
 All 5 core screens are implemented and verified in both **English (LTR)** and **Arabic (RTL)** across **Light & Dark** Material 3 themes:

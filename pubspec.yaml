@@ -38,7 +38,11 @@ dev_dependencies:
   bloc_test: ^10.0.2
   build_runner: ^2.17.2
   drift_dev: ^2.36.0
+  flutter_driver:
+    sdk: flutter
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
   mocktail: ^1.0.5
   very_good_analysis: ^11.1.0

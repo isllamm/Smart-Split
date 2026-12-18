@@ -512,7 +512,7 @@ Elevate the app from "working" to "memorable in a 30-second recruiter demo": smo
 - [x] Implement `ExportSummaryCubit` + bilingual Arabic/English PDF generator + `RepaintBoundary` share card.
 - [x] Add Hero transitions, Slivers, haptic feedback, and `Semantics` labels across all 5 screens.
 - [x] Run full test suite (`unit` + `bloc_test` + `Drift DAO` + `LTR/RTL Widget` tests) and verify >= 85% coverage on `domain/` and `BLoCs` (`90.1%` domain, `86.3%` BLoC/Cubit, `88.2%` combined).
-- [x] Provide interactive HTML prototype (`docs/prototype/index.html`) and automated EN/AR Light/Dark widget verification across all 5 screens (ready for simulator/device screenshot capture).
+- [x] Capture real iPhone 16 Pro iOS Simulator screenshots across all 5 screens + Share Card (EN LTR Light & AR RTL Dark) via `integration_test/screenshot_showcase_test.dart` and embed them in `README.md`.
 
 #### 5.5 Testing & Verification Plan
 - `test/features/analytics/domain/compute_group_analytics_use_case_test.dart`: category sums equal total group spend, handles empty group gracefully.

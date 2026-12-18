@@ -76,7 +76,7 @@ class CategoryDonutChartCard extends StatelessWidget {
                           PieChart(
                             PieChartData(
                               sectionsSpace: 2,
-                              centerSpaceRadius: 44,
+                              centerSpaceRadius: 46,
                               pieTouchData: PieTouchData(
                                 touchCallback: (event, response) {
                                   if (!event.isInterestedForInteractions) {
@@ -102,18 +102,20 @@ class CategoryDonutChartCard extends StatelessWidget {
                               ],
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsetsDirectional.all(8),
-                            child: Text(
-                              totalSpent.format(isArabic: isArabic),
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: colors.textPrimary,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          SizedBox(
+                            width: 78,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                totalSpent.format(isArabic: isArabic),
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: colors.textPrimary,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                              ),
                             ),
                           ),
                         ],
