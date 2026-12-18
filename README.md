@@ -1,5 +1,10 @@
 # Smart Split — Offline-First AI Receipt Splitting & Debt Simplification
 
+[![CI](https://github.com/isllamm/Smart-Split/actions/workflows/ci.yml/badge.svg)](https://github.com/isllamm/Smart-Split/actions/workflows/ci.yml)
+[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-GitHub%20Pages-0D9488?logo=githubpages)](https://isllamm.github.io/Smart-Split/)
+[![Android APK](https://img.shields.io/github/v/release/isllamm/Smart-Split?color=059669&label=Android%20APK)](https://github.com/isllamm/Smart-Split/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B.svg)](./LICENSE)
+
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)
 ![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2B%20SOLID-059669)
 ![State Management](https://img.shields.io/badge/State-BLoC%20%26%20Cubit-0D9488)
@@ -66,7 +71,9 @@ flowchart TB
 
 A self-contained interactive prototype covering all 5 core screens—including live **Arabic RTL / English LTR**, **Light / Dark Mode**, **Offline queue simulation**, and a **live Drag-and-Drop / Tap Split Canvas with real integer Largest Remainder math**—is available at:
 
-- [`docs/prototype/index.html`](./docs/prototype/index.html) (open directly in any browser)
+- **Live Interactive Demo (GitHub Pages):** [https://isllamm.github.io/Smart-Split/](https://isllamm.github.io/Smart-Split/)
+- **Source HTML:** [`docs/prototype/index.html`](./docs/prototype/index.html) (open directly in any browser)
+- **Try It on Android:** Download the latest release APK (`smart-split-v1.0.0-android.apk` + `SHA256SUMS.txt`) from [GitHub Releases](https://github.com/isllamm/Smart-Split/releases/latest) — works 100% offline out-of-the-box.
 
 ---
 
