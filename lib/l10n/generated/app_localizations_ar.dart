@@ -383,4 +383,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get joinGroupButton => 'انضمام للمجموعة';
+
+  @override
+  String get byCategoryTitle => 'توزيع الفئات';
+
+  @override
+  String get memberContributionsTitle => 'المدفوع مقابل النصيب العادل';
+
+  @override
+  String get topContributorLabel => 'الأكثر دفعاً';
+
+  @override
+  String get paidAmountLabel => 'المدفوع';
+
+  @override
+  String get fairShareLabel => 'النصيب العادل';
+
+  @override
+  String get dailySpendTitle => 'الإنفاق اليومي';
+
+  @override
+  String get noAnalyticsTitle => 'لا توجد بيانات إنفاق بعد';
+
+  @override
+  String get noAnalyticsSubtitle =>
+      'أضف مصاريف أو امسح فاتورة لعرض تحليل الفئات والأعضاء.';
+
+  @override
+  String get shareCardModalTitle => 'ملخص الحساب (واتساب / PDF)';
+
+  @override
+  String get previewShareCardButton => 'معاينة كارت واتساب / PDF';
+
+  @override
+  String get exportPdfButton => 'تصدير PDF';
+
+  @override
+  String get shareImageButton => 'مشاركة كصورة';
+
+  @override
+  String get exportReadyMessage => 'تم تصدير الملخص بنجاح';
 }

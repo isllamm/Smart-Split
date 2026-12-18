@@ -384,4 +384,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinGroupButton => 'Join Group';
+
+  @override
+  String get byCategoryTitle => 'By Category';
+
+  @override
+  String get memberContributionsTitle => 'Member Contributions vs Fair Share';
+
+  @override
+  String get topContributorLabel => 'Top Contributor';
+
+  @override
+  String get paidAmountLabel => 'Paid';
+
+  @override
+  String get fairShareLabel => 'Fair Share';
+
+  @override
+  String get dailySpendTitle => 'Daily Spend Timeline';
+
+  @override
+  String get noAnalyticsTitle => 'No spending data yet';
+
+  @override
+  String get noAnalyticsSubtitle =>
+      'Add expenses or scan a receipt to view category and member breakdowns.';
+
+  @override
+  String get shareCardModalTitle => 'WhatsApp / PDF Summary Card';
+
+  @override
+  String get previewShareCardButton => 'Preview WhatsApp / PDF Card';
+
+  @override
+  String get exportPdfButton => 'Export PDF';
+
+  @override
+  String get shareImageButton => 'Share Image';
+
+  @override
+  String get exportReadyMessage => 'Exported summary successfully';
 }

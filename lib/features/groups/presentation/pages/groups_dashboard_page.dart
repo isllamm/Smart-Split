@@ -236,53 +236,58 @@ class _DashboardHeroCard extends StatelessWidget {
     final colors = context.appColors;
     final netPrefix = overview.netBalance.isPositive ? '+' : '';
 
-    return Container(
-      padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        gradient: LinearGradient(
-          colors: [colors.primary, colors.secondary],
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
+    return Semantics(
+      label:
+          '${l10n.netBalance} '
+          '$netPrefix${overview.netBalance.format(isArabic: isArabic)}',
+      child: Container(
+        padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+          gradient: LinearGradient(
+            colors: [colors.primary, colors.secondary],
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.netBalance,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            '$netPrefix${overview.netBalance.format(isArabic: isArabic)}',
-            style: Theme.of(context).textTheme.headlineMedium
-                ?.copyWith(color: Colors.white),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: _HeroStatBox(
-                  label: l10n.owedToYou,
-                  amount: overview.totalOwedToUser,
-                  prefix: '+',
-                  isArabic: isArabic,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.netBalance,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              '$netPrefix${overview.netBalance.format(isArabic: isArabic)}',
+              style: Theme.of(context).textTheme.headlineMedium
+                  ?.copyWith(color: Colors.white),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              children: [
+                Expanded(
+                  child: _HeroStatBox(
+                    label: l10n.owedToYou,
+                    amount: overview.totalOwedToUser,
+                    prefix: '+',
+                    isArabic: isArabic,
+                  ),
                 ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: _HeroStatBox(
-                  label: l10n.youOwe,
-                  amount: overview.totalUserOwes,
-                  prefix: '-',
-                  isArabic: isArabic,
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: _HeroStatBox(
+                    label: l10n.youOwe,
+                    amount: overview.totalUserOwes,
+                    prefix: '-',
+                    isArabic: isArabic,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -366,9 +371,15 @@ class _GroupSummaryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      summary.group.name,
-                      style: Theme.of(context).textTheme.titleMedium,
+                    Hero(
+                      tag: 'group-title-${summary.group.id}',
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Text(
+                          summary.group.name,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(

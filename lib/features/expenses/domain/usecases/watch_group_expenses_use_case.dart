@@ -2,7 +2,7 @@ import 'package:smart_split/features/expenses/domain/entities/expense.dart';
 import 'package:smart_split/features/expenses/domain/repositories/expense_repository.dart';
 
 /// Watches all active expenses belonging to a specific group.
-final class WatchGroupExpensesUseCase {
+class WatchGroupExpensesUseCase {
   /// Creates a [WatchGroupExpensesUseCase].
   const new(this._repository);
 

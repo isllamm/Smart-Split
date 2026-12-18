@@ -766,6 +766,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join Group'**
   String get joinGroupButton;
+
+  /// No description provided for @byCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By Category'**
+  String get byCategoryTitle;
+
+  /// No description provided for @memberContributionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Member Contributions vs Fair Share'**
+  String get memberContributionsTitle;
+
+  /// No description provided for @topContributorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Contributor'**
+  String get topContributorLabel;
+
+  /// No description provided for @paidAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paidAmountLabel;
+
+  /// No description provided for @fairShareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair Share'**
+  String get fairShareLabel;
+
+  /// No description provided for @dailySpendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Spend Timeline'**
+  String get dailySpendTitle;
+
+  /// No description provided for @noAnalyticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending data yet'**
+  String get noAnalyticsTitle;
+
+  /// No description provided for @noAnalyticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expenses or scan a receipt to view category and member breakdowns.'**
+  String get noAnalyticsSubtitle;
+
+  /// No description provided for @shareCardModalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp / PDF Summary Card'**
+  String get shareCardModalTitle;
+
+  /// No description provided for @previewShareCardButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview WhatsApp / PDF Card'**
+  String get previewShareCardButton;
+
+  /// No description provided for @exportPdfButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get exportPdfButton;
+
+  /// No description provided for @shareImageButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Image'**
+  String get shareImageButton;
+
+  /// No description provided for @exportReadyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported summary successfully'**
+  String get exportReadyMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -60,16 +60,6 @@ class GroupDetailPage extends StatelessWidget {
         final balances = state.settlementSummary?.memberBalances ?? const [];
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(group.name),
-            actions: [
-              IconButton(
-                tooltip: l10n.addMember,
-                onPressed: () => _openAddMemberDialog(context, group.id),
-                icon: const Icon(Icons.person_add_outlined),
-              ),
-            ],
-          ),
           floatingActionButton: FloatingActionButton.extended(
             key: const ValueKey('add_expense_fab'),
             onPressed: () => _openAddExpenseSheet(context, group),
@@ -78,54 +68,91 @@ class GroupDetailPage extends StatelessWidget {
           ),
           body: BlocBuilder<GroupFilterCubit, GroupFilterState>(
             builder: (context, filterState) {
-              return ListView(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  AppSpacing.lg,
-                  AppSpacing.md,
-                  AppSpacing.lg,
-                  96,
-                ),
-                children: [
-                  _GroupHeaderCard(group: group),
-                  const SizedBox(height: AppSpacing.md),
-                  _QuickActionRow(group: group),
-                  const SizedBox(height: AppSpacing.md),
-                  SegmentedButton<GroupDetailTab>(
-                    segments: [
-                      ButtonSegment(
-                        value: GroupDetailTab.expenses,
-                        label: Text(l10n.expensesTab),
+              return CustomScrollView(
+                slivers: [
+                  SliverAppBar(
+                    pinned: true,
+                    expandedHeight: 112,
+                    flexibleSpace: FlexibleSpaceBar(
+                      title: Hero(
+                        tag: 'group-title-${group.id}',
+                        child: Material(
+                          type: MaterialType.transparency,
+                          child: Text(
+                            group.name,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
                       ),
-                      ButtonSegment(
-                        value: GroupDetailTab.balances,
-                        label: Text(l10n.balancesTab),
+                    ),
+                    actions: [
+                      IconButton(
+                        key: const ValueKey('open_analytics_button'),
+                        tooltip: l10n.analytics,
+                        onPressed: () =>
+                            context.push('/groups/${group.id}/analytics'),
+                        icon: const Icon(Icons.pie_chart_outline),
+                      ),
+                      IconButton(
+                        tooltip: l10n.addMember,
+                        onPressed: () =>
+                            _openAddMemberDialog(context, group.id),
+                        icon: const Icon(Icons.person_add_outlined),
                       ),
                     ],
-                    selected: {filterState.activeTab},
-                    onSelectionChanged: (selection) {
-                      if (selection.isNotEmpty) {
-                        context.read<GroupFilterCubit>().selectTab(
-                          selection.first,
-                        );
-                      }
-                    },
                   ),
-                  const SizedBox(height: AppSpacing.md),
-                  if (filterState.activeTab == GroupDetailTab.expenses)
-                    _ExpensesTabList(
-                      expenses: state.expenses,
-                      members: group.members,
-                      isArabic: isArabic,
-                      onDeleteExpense: (id) => context
-                          .read<GroupDetailBloc>()
-                          .add(GroupExpenseSoftDeleted(id)),
-                    )
-                  else
-                    _BalancesTabList(
-                      balances: balances,
-                      members: group.members,
-                      isArabic: isArabic,
+                  SliverPadding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacing.lg,
+                      AppSpacing.md,
+                      AppSpacing.lg,
+                      96,
                     ),
+                    sliver: SliverList.list(
+                      children: [
+                        _GroupHeaderCard(group: group),
+                        const SizedBox(height: AppSpacing.md),
+                        _QuickActionRow(group: group),
+                        const SizedBox(height: AppSpacing.md),
+                        SegmentedButton<GroupDetailTab>(
+                          segments: [
+                            ButtonSegment(
+                              value: GroupDetailTab.expenses,
+                              label: Text(l10n.expensesTab),
+                            ),
+                            ButtonSegment(
+                              value: GroupDetailTab.balances,
+                              label: Text(l10n.balancesTab),
+                            ),
+                          ],
+                          selected: {filterState.activeTab},
+                          onSelectionChanged: (selection) {
+                            if (selection.isNotEmpty) {
+                              context.read<GroupFilterCubit>().selectTab(
+                                selection.first,
+                              );
+                            }
+                          },
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        if (filterState.activeTab == GroupDetailTab.expenses)
+                          _ExpensesTabList(
+                            expenses: state.expenses,
+                            members: group.members,
+                            isArabic: isArabic,
+                            onDeleteExpense: (id) => context
+                                .read<GroupDetailBloc>()
+                                .add(GroupExpenseSoftDeleted(id)),
+                          )
+                        else
+                          _BalancesTabList(
+                            balances: balances,
+                            members: group.members,
+                            isArabic: isArabic,
+                          ),
+                      ],
+                    ),
+                  ),
                 ],
               );
             },

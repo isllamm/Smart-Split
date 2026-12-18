@@ -2,7 +2,7 @@ import 'package:smart_split/features/groups/domain/entities/group.dart';
 import 'package:smart_split/features/groups/domain/repositories/group_repository.dart';
 
 /// Watches a single active group by its identifier.
-final class WatchGroupByIdUseCase {
+class WatchGroupByIdUseCase {
   /// Creates a [WatchGroupByIdUseCase].
   const new(this._repository);
 

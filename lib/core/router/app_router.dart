@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_split/core/constants/route_names.dart';
 import 'package:smart_split/core/constants/sync_constants.dart';
 import 'package:smart_split/core/di/injection.dart';
+import 'package:smart_split/features/analytics/presentation/cubit/analytics_cubit.dart';
+import 'package:smart_split/features/analytics/presentation/pages/analytics_page.dart';
 import 'package:smart_split/features/auth/presentation/pages/login_page.dart';
 import 'package:smart_split/features/groups/domain/entities/group.dart';
 import 'package:smart_split/features/groups/domain/usecases/watch_group_by_id_use_case.dart';
@@ -123,8 +125,13 @@ final class AppRouter {
         ),
         GoRoute(
           path: RouteNames.analytics,
-          builder: (context, state) =>
-              _RoutePlaceholderPage(routeLabel: state.uri.toString()),
+          builder: (context, state) {
+            final groupId = state.pathParameters['groupId'] ?? '';
+            return BlocProvider<AnalyticsCubit>(
+              create: (_) => sl<AnalyticsCubit>()..watchGroup(groupId),
+              child: AnalyticsPage(groupId: groupId),
+            );
+          },
         ),
         GoRoute(
           path: RouteNames.auth,

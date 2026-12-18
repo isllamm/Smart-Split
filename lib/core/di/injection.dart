@@ -8,6 +8,8 @@ import 'package:smart_split/core/l10n/locale_cubit.dart';
 import 'package:smart_split/core/network/connectivity_service.dart';
 import 'package:smart_split/core/router/app_router.dart';
 import 'package:smart_split/core/theme/theme_cubit.dart';
+import 'package:smart_split/features/analytics/domain/usecases/compute_group_analytics_use_case.dart';
+import 'package:smart_split/features/analytics/presentation/cubit/analytics_cubit.dart';
 import 'package:smart_split/features/auth/data/datasources/supabase_auth_datasource.dart';
 import 'package:smart_split/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:smart_split/features/auth/domain/repositories/auth_repository.dart';
@@ -24,6 +26,13 @@ import 'package:smart_split/features/expenses/domain/usecases/add_manual_expense
 import 'package:smart_split/features/expenses/domain/usecases/soft_delete_expense_use_case.dart';
 import 'package:smart_split/features/expenses/domain/usecases/watch_group_expenses_use_case.dart';
 import 'package:smart_split/features/expenses/presentation/bloc/add_expense_bloc.dart';
+import 'package:smart_split/features/export/data/datasources/export_file_sharer.dart';
+import 'package:smart_split/features/export/data/datasources/settlement_pdf_generator.dart';
+import 'package:smart_split/features/export/data/repositories/export_repository_impl.dart';
+import 'package:smart_split/features/export/domain/repositories/export_repository.dart';
+import 'package:smart_split/features/export/domain/usecases/generate_settlement_pdf_use_case.dart';
+import 'package:smart_split/features/export/domain/usecases/share_export_file_use_case.dart';
+import 'package:smart_split/features/export/presentation/cubit/export_summary_cubit.dart';
 import 'package:smart_split/features/groups/data/repositories/group_repository_impl.dart';
 import 'package:smart_split/features/groups/data/seed/demo_data_seeder.dart';
 import 'package:smart_split/features/groups/domain/repositories/group_repository.dart';
@@ -342,6 +351,37 @@ Future<void> configureDependencies({
         watchPendingCount: sl<WatchPendingOutboxCountUseCase>(),
         watchRealtimeChanges: sl<WatchRealtimeChangesUseCase>(),
         connectivityService: sl<ConnectivityService>(),
+      ),
+    )
+    // Analytics & Export (Phase 5)
+    ..registerLazySingleton<ComputeGroupAnalyticsUseCase>(
+      ComputeGroupAnalyticsUseCase.new,
+    )
+    ..registerFactory<AnalyticsCubit>(
+      () => AnalyticsCubit(
+        watchGroupById: sl<WatchGroupByIdUseCase>(),
+        watchGroupExpenses: sl<WatchGroupExpensesUseCase>(),
+        computeAnalytics: sl<ComputeGroupAnalyticsUseCase>(),
+      ),
+    )
+    ..registerLazySingleton<SettlementPdfGenerator>(SettlementPdfGenerator.new)
+    ..registerLazySingleton<ExportFileSharer>(SharePlusExportFileSharer.new)
+    ..registerLazySingleton<ExportRepository>(
+      () => ExportRepositoryImpl(
+        pdfGenerator: sl<SettlementPdfGenerator>(),
+        fileSharer: sl<ExportFileSharer>(),
+      ),
+    )
+    ..registerLazySingleton<GenerateSettlementPdfUseCase>(
+      () => GenerateSettlementPdfUseCase(sl<ExportRepository>()),
+    )
+    ..registerLazySingleton<ShareExportFileUseCase>(
+      () => ShareExportFileUseCase(sl<ExportRepository>()),
+    )
+    ..registerFactory<ExportSummaryCubit>(
+      () => ExportSummaryCubit(
+        generatePdf: sl<GenerateSettlementPdfUseCase>(),
+        shareFile: sl<ShareExportFileUseCase>(),
       ),
     )
     ..registerLazySingleton<AppRouter>(AppRouter.new);

@@ -195,5 +195,18 @@
   },
   "joinGroupTitle": "Join Group",
   "joinGroupSubtitle": "Enter your display name to join this shared Smart Split ledger.",
-  "joinGroupButton": "Join Group"
+  "joinGroupButton": "Join Group",
+  "byCategoryTitle": "By Category",
+  "memberContributionsTitle": "Member Contributions vs Fair Share",
+  "topContributorLabel": "Top Contributor",
+  "paidAmountLabel": "Paid",
+  "fairShareLabel": "Fair Share",
+  "dailySpendTitle": "Daily Spend Timeline",
+  "noAnalyticsTitle": "No spending data yet",
+  "noAnalyticsSubtitle": "Add expenses or scan a receipt to view category and member breakdowns.",
+  "shareCardModalTitle": "WhatsApp / PDF Summary Card",
+  "previewShareCardButton": "Preview WhatsApp / PDF Card",
+  "exportPdfButton": "Export PDF",
+  "shareImageButton": "Share Image",
+  "exportReadyMessage": "Exported summary successfully"
 }

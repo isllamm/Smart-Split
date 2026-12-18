@@ -1,8 +1,15 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_split/core/di/injection.dart';
 import 'package:smart_split/core/domain/money.dart';
 import 'package:smart_split/core/theme/app_colors_extension.dart';
 import 'package:smart_split/core/theme/app_spacing.dart';
+import 'package:smart_split/features/export/domain/entities/settlement_export_payload.dart';
+import 'package:smart_split/features/export/presentation/cubit/export_summary_cubit.dart';
+import 'package:smart_split/features/export/presentation/widgets/shareable_summary_card.dart';
 import 'package:smart_split/features/groups/domain/entities/group_member.dart';
 import 'package:smart_split/features/groups/presentation/widgets/member_avatar_badge.dart';
 import 'package:smart_split/features/settlement/domain/entities/settlement.dart';
@@ -56,6 +63,27 @@ class SettlementPage extends StatelessWidget {
         final memberMap = {for (final m in summary.group.members) m.id: m};
         final reduction = state.reductionPercent;
 
+        final totalSpentMinor = summary.memberBalances
+            .where((b) => b.netBalance.isPositive)
+            .fold<int>(0, (sum, b) => sum + b.netBalance.minorUnits);
+        final exportPayload = SettlementExportPayload(
+          groupName: summary.group.name,
+          inviteCode: summary.group.inviteCode,
+          currency: summary.currency,
+          totalSpent: Money(
+            minorUnits: totalSpentMinor,
+            currency: summary.currency,
+          ),
+          memberBalances: summary.memberBalances,
+          simplifiedTransfers: summary.simplifiedTransfers,
+          recordedSettlements: summary.recordedSettlements,
+          memberNames: {
+            for (final m in summary.group.members) m.id: m.displayName,
+          },
+          isArabic: isArabic,
+          generatedAt: DateTime.now().toUtc(),
+        );
+
         final transferWidgets = state.showSimplified
             ? [
                 for (final t in summary.simplifiedTransfers)
@@ -67,14 +95,17 @@ class SettlementPage extends StatelessWidget {
                     amount: t.amount,
                     isArabic: isArabic,
                     isSubmitting: state.isSubmitting,
-                    onMarkSettled: () => context.read<SettlementBloc>().add(
-                      SettlementRecorded(
-                        groupId: groupId,
-                        fromMemberId: t.fromMemberId,
-                        toMemberId: t.toMemberId,
-                        amount: t.amount,
-                      ),
-                    ),
+                    onMarkSettled: () {
+                      unawaited(HapticFeedback.mediumImpact());
+                      context.read<SettlementBloc>().add(
+                        SettlementRecorded(
+                          groupId: groupId,
+                          fromMemberId: t.fromMemberId,
+                          toMemberId: t.toMemberId,
+                          amount: t.amount,
+                        ),
+                      );
+                    },
                   ),
               ]
             : [
@@ -87,20 +118,30 @@ class SettlementPage extends StatelessWidget {
                     amount: t.amount,
                     isArabic: isArabic,
                     isSubmitting: state.isSubmitting,
-                    onMarkSettled: () => context.read<SettlementBloc>().add(
-                      SettlementRecorded(
-                        groupId: groupId,
-                        fromMemberId: t.fromMemberId,
-                        toMemberId: t.toMemberId,
-                        amount: t.amount,
-                      ),
-                    ),
+                    onMarkSettled: () {
+                      unawaited(HapticFeedback.mediumImpact());
+                      context.read<SettlementBloc>().add(
+                        SettlementRecorded(
+                          groupId: groupId,
+                          fromMemberId: t.fromMemberId,
+                          toMemberId: t.toMemberId,
+                          amount: t.amount,
+                        ),
+                      );
+                    },
                   ),
               ];
 
         return Scaffold(
           appBar: AppBar(
             title: Text('${l10n.settleUp} · ${summary.group.name}'),
+            actions: [
+              IconButton(
+                tooltip: l10n.shareCardModalTitle,
+                onPressed: () => _openShareSheet(context, exportPayload),
+                icon: const Icon(Icons.share_outlined),
+              ),
+            ],
           ),
           body: ListView(
             padding: const EdgeInsetsDirectional.all(AppSpacing.lg),
@@ -165,6 +206,13 @@ class SettlementPage extends StatelessWidget {
                   card,
                   const SizedBox(height: AppSpacing.sm),
                 ],
+              const SizedBox(height: AppSpacing.sm),
+              OutlinedButton.icon(
+                key: const ValueKey('open_share_summary_button'),
+                onPressed: () => _openShareSheet(context, exportPayload),
+                icon: const Icon(Icons.ios_share),
+                label: Text(l10n.previewShareCardButton),
+              ),
               if (summary.recordedSettlements.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.lg),
                 Text(
@@ -185,6 +233,20 @@ class SettlementPage extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Future<void> _openShareSheet(
+    BuildContext context,
+    SettlementExportPayload payload,
+  ) {
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => BlocProvider<ExportSummaryCubit>(
+        create: (_) => sl<ExportSummaryCubit>(),
+        child: ShareSummaryPreviewSheet(payload: payload),
+      ),
     );
   }
 }

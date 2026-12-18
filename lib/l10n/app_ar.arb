@@ -195,5 +195,18 @@
   },
   "joinGroupTitle": "الانضمام لمجموعة",
   "joinGroupSubtitle": "اكتب اسمك للانضمام إلى دفتر Smart Split المشترك.",
-  "joinGroupButton": "انضمام للمجموعة"
+  "joinGroupButton": "انضمام للمجموعة",
+  "byCategoryTitle": "توزيع الفئات",
+  "memberContributionsTitle": "المدفوع مقابل النصيب العادل",
+  "topContributorLabel": "الأكثر دفعاً",
+  "paidAmountLabel": "المدفوع",
+  "fairShareLabel": "النصيب العادل",
+  "dailySpendTitle": "الإنفاق اليومي",
+  "noAnalyticsTitle": "لا توجد بيانات إنفاق بعد",
+  "noAnalyticsSubtitle": "أضف مصاريف أو امسح فاتورة لعرض تحليل الفئات والأعضاء.",
+  "shareCardModalTitle": "ملخص الحساب (واتساب / PDF)",
+  "previewShareCardButton": "معاينة كارت واتساب / PDF",
+  "exportPdfButton": "تصدير PDF",
+  "shareImageButton": "مشاركة كصورة",
+  "exportReadyMessage": "تم تصدير الملخص بنجاح"
 }
