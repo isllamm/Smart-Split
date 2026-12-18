@@ -88,7 +88,7 @@ class GroupDetailPage extends StatelessWidget {
                 children: [
                   _GroupHeaderCard(group: group),
                   const SizedBox(height: AppSpacing.md),
-                  _QuickActionRow(groupId: group.id),
+                  _QuickActionRow(group: group),
                   const SizedBox(height: AppSpacing.md),
                   SegmentedButton<GroupDetailTab>(
                     segments: [
@@ -248,9 +248,9 @@ class _GroupHeaderCard extends StatelessWidget {
 }
 
 class _QuickActionRow extends StatelessWidget {
-  const new({required this.groupId});
+  const new({required this.group});
 
-  final String groupId;
+  final Group group;
 
   @override
   Widget build(BuildContext context) {
@@ -259,7 +259,8 @@ class _QuickActionRow extends StatelessWidget {
       children: [
         Expanded(
           child: OutlinedButton.icon(
-            onPressed: () => context.push('/groups/$groupId/scan'),
+            onPressed: () =>
+                context.push('/groups/${group.id}/scan', extra: group),
             icon: const Icon(Icons.document_scanner_outlined),
             label: Text(l10n.scanReceipt),
           ),
@@ -268,7 +269,7 @@ class _QuickActionRow extends StatelessWidget {
         Expanded(
           child: FilledButton.icon(
             key: const ValueKey('go_to_settle_button'),
-            onPressed: () => context.push('/groups/$groupId/settle'),
+            onPressed: () => context.push('/groups/${group.id}/settle'),
             icon: const Icon(Icons.swap_horiz),
             label: Text(l10n.settleUp),
           ),

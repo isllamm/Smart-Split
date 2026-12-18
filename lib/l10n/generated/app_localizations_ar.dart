@@ -225,4 +225,90 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToDashboard => 'العودة للرئيسية';
+
+  @override
+  String get receiptScannerTitle => 'ماسح الفواتير بالذكاء الاصطناعي';
+
+  @override
+  String get scannerSubtitle =>
+      'صوّر الفاتورة أو اختارها لاستخراج الأصناف والضريبة والخدمة عبر Gemini 4 Hydrogen Edge Function.';
+
+  @override
+  String get captureReceiptCamera => 'تصوير الفاتورة';
+
+  @override
+  String get pickReceiptGallery => 'اختيار من المعرض';
+
+  @override
+  String get trySampleReceipt => 'تجربة فاتورة نموذجية';
+
+  @override
+  String get scanningReceiptMessage =>
+      'جاري تحليل الفاتورة عبر Gemini 4 Hydrogen...';
+
+  @override
+  String get demoFixtureBadge => 'فاتورة نموذجية · عرض أوفلاين';
+
+  @override
+  String get splitCanvasTitle => 'تقسيم الفاتورة التفاعلي';
+
+  @override
+  String aiConfidenceBadge(int percent) {
+    return 'Gemini 4 Hydrogen · دقة $percent٪';
+  }
+
+  @override
+  String get subtotalMismatchWarning =>
+      'المجموع الفرعي المقروء يختلف عن مجموع الأصناف. تم إعادة الحساب تلقائياً من الأصناف القابلة للتعديل.';
+
+  @override
+  String get tapOrDragHint =>
+      'اضغط على الصنف لتعيينه للعضو المحدد، أو اسحبه على كارت العضو، أو اضغط على الكل.';
+
+  @override
+  String get splitAll => 'على الكل';
+
+  @override
+  String get unassignedLabel => 'غير معيّن';
+
+  @override
+  String get includeTaxLabel => 'الضريبة';
+
+  @override
+  String get includeServiceLabel => 'الخدمة';
+
+  @override
+  String get discountLabel => 'الخصم';
+
+  @override
+  String get receiptTotalLabel => 'إجمالي الفاتورة';
+
+  @override
+  String get invariantOkLabel =>
+      'تطابق ١٠٠٪: مجموع الأنصبة يساوي الإجمالي (فرق 0.00)';
+
+  @override
+  String get invariantWarnLabel =>
+      'عيّن كل الأصناف ليتطابق مجموع الأنصبة بدون فرق';
+
+  @override
+  String get confirmSplitButton => 'حفظ التقسيم في المجموعة';
+
+  @override
+  String get editItemTitle => 'تعديل صنف الفاتورة';
+
+  @override
+  String get itemNameLabel => 'اسم الصنف';
+
+  @override
+  String itemPriceLabel(String currency) {
+    return 'إجمالي الصنف ($currency)';
+  }
+
+  @override
+  String get saveChanges => 'حفظ التعديل';
+
+  @override
+  String get splitSavedMessage =>
+      'تم حفظ الفاتورة المفصّلة محلياً في Drift و Outbox';
 }

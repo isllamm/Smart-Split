@@ -484,6 +484,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Dashboard'**
   String get backToDashboard;
+
+  /// No description provided for @receiptScannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Receipt Scanner'**
+  String get receiptScannerTitle;
+
+  /// No description provided for @scannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture or upload a receipt to extract items, tax, and service via Gemini 4 Hydrogen Edge Function.'**
+  String get scannerSubtitle;
+
+  /// No description provided for @captureReceiptCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture Photo'**
+  String get captureReceiptCamera;
+
+  /// No description provided for @pickReceiptGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get pickReceiptGallery;
+
+  /// No description provided for @trySampleReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Sample Bilingual Receipt'**
+  String get trySampleReceipt;
+
+  /// No description provided for @scanningReceiptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Parsing receipt with Gemini 4 Hydrogen...'**
+  String get scanningReceiptMessage;
+
+  /// No description provided for @demoFixtureBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample Receipt · Offline Demo'**
+  String get demoFixtureBadge;
+
+  /// No description provided for @splitCanvasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive Split Canvas'**
+  String get splitCanvasTitle;
+
+  /// No description provided for @aiConfidenceBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini 4 Hydrogen · {percent}% confidence'**
+  String aiConfidenceBadge(int percent);
+
+  /// No description provided for @subtotalMismatchWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported subtotal differed from extracted items. Totals are recalculated live from the editable lines below.'**
+  String get subtotalMismatchWarning;
+
+  /// No description provided for @tapOrDragHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item for selected member, drag onto a member card, or tap Split All.'**
+  String get tapOrDragHint;
+
+  /// No description provided for @splitAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Split All'**
+  String get splitAll;
+
+  /// No description provided for @unassignedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get unassignedLabel;
+
+  /// No description provided for @includeTaxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax/VAT'**
+  String get includeTaxLabel;
+
+  /// No description provided for @includeServiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get includeServiceLabel;
+
+  /// No description provided for @discountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discountLabel;
+
+  /// No description provided for @receiptTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt Total'**
+  String get receiptTotalLabel;
+
+  /// No description provided for @invariantOkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invariant Verified: Sum of shares == Receipt Total (0.00 diff)'**
+  String get invariantOkLabel;
+
+  /// No description provided for @invariantWarnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign every item so all shares reconcile to 0.00 diff'**
+  String get invariantWarnLabel;
+
+  /// No description provided for @confirmSplitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Split to Group'**
+  String get confirmSplitButton;
+
+  /// No description provided for @editItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Receipt Item'**
+  String get editItemTitle;
+
+  /// No description provided for @itemNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Name'**
+  String get itemNameLabel;
+
+  /// No description provided for @itemPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Total ({currency})'**
+  String itemPriceLabel(String currency);
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// No description provided for @splitSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Itemized receipt saved locally to Drift & Outbox'**
+  String get splitSavedMessage;
 }
 
 class _AppLocalizationsDelegate

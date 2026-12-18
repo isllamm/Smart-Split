@@ -127,5 +127,44 @@
   "totalSpentLabel": "إجمالي الصرف",
   "groupNotFound": "المجموعة غير موجودة",
   "routePlaceholderTitle": "قريباً في المرحلة القادمة",
-  "backToDashboard": "العودة للرئيسية"
+  "backToDashboard": "العودة للرئيسية",
+  "receiptScannerTitle": "ماسح الفواتير بالذكاء الاصطناعي",
+  "scannerSubtitle": "صوّر الفاتورة أو اختارها لاستخراج الأصناف والضريبة والخدمة عبر Gemini 4 Hydrogen Edge Function.",
+  "captureReceiptCamera": "تصوير الفاتورة",
+  "pickReceiptGallery": "اختيار من المعرض",
+  "trySampleReceipt": "تجربة فاتورة نموذجية",
+  "scanningReceiptMessage": "جاري تحليل الفاتورة عبر Gemini 4 Hydrogen...",
+  "demoFixtureBadge": "فاتورة نموذجية · عرض أوفلاين",
+  "splitCanvasTitle": "تقسيم الفاتورة التفاعلي",
+  "aiConfidenceBadge": "Gemini 4 Hydrogen · دقة {percent}٪",
+  "@aiConfidenceBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subtotalMismatchWarning": "المجموع الفرعي المقروء يختلف عن مجموع الأصناف. تم إعادة الحساب تلقائياً من الأصناف القابلة للتعديل.",
+  "tapOrDragHint": "اضغط على الصنف لتعيينه للعضو المحدد، أو اسحبه على كارت العضو، أو اضغط على الكل.",
+  "splitAll": "على الكل",
+  "unassignedLabel": "غير معيّن",
+  "includeTaxLabel": "الضريبة",
+  "includeServiceLabel": "الخدمة",
+  "discountLabel": "الخصم",
+  "receiptTotalLabel": "إجمالي الفاتورة",
+  "invariantOkLabel": "تطابق ١٠٠٪: مجموع الأنصبة يساوي الإجمالي (فرق 0.00)",
+  "invariantWarnLabel": "عيّن كل الأصناف ليتطابق مجموع الأنصبة بدون فرق",
+  "confirmSplitButton": "حفظ التقسيم في المجموعة",
+  "editItemTitle": "تعديل صنف الفاتورة",
+  "itemNameLabel": "اسم الصنف",
+  "itemPriceLabel": "إجمالي الصنف ({currency})",
+  "@itemPriceLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChanges": "حفظ التعديل",
+  "splitSavedMessage": "تم حفظ الفاتورة المفصّلة محلياً في Drift و Outbox"
 }

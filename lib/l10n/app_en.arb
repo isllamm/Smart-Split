@@ -127,5 +127,44 @@
   "totalSpentLabel": "Total spent",
   "groupNotFound": "Group not found",
   "routePlaceholderTitle": "Coming in Upcoming Phase",
-  "backToDashboard": "Back to Dashboard"
+  "backToDashboard": "Back to Dashboard",
+  "receiptScannerTitle": "AI Receipt Scanner",
+  "scannerSubtitle": "Capture or upload a receipt to extract items, tax, and service via Gemini 4 Hydrogen Edge Function.",
+  "captureReceiptCamera": "Capture Photo",
+  "pickReceiptGallery": "Choose from Gallery",
+  "trySampleReceipt": "Try Sample Bilingual Receipt",
+  "scanningReceiptMessage": "Parsing receipt with Gemini 4 Hydrogen...",
+  "demoFixtureBadge": "Sample Receipt · Offline Demo",
+  "splitCanvasTitle": "Interactive Split Canvas",
+  "aiConfidenceBadge": "Gemini 4 Hydrogen · {percent}% confidence",
+  "@aiConfidenceBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subtotalMismatchWarning": "Reported subtotal differed from extracted items. Totals are recalculated live from the editable lines below.",
+  "tapOrDragHint": "Tap an item for selected member, drag onto a member card, or tap Split All.",
+  "splitAll": "Split All",
+  "unassignedLabel": "Unassigned",
+  "includeTaxLabel": "Tax/VAT",
+  "includeServiceLabel": "Service",
+  "discountLabel": "Discount",
+  "receiptTotalLabel": "Receipt Total",
+  "invariantOkLabel": "Invariant Verified: Sum of shares == Receipt Total (0.00 diff)",
+  "invariantWarnLabel": "Assign every item so all shares reconcile to 0.00 diff",
+  "confirmSplitButton": "Save Split to Group",
+  "editItemTitle": "Edit Receipt Item",
+  "itemNameLabel": "Item Name",
+  "itemPriceLabel": "Line Total ({currency})",
+  "@itemPriceLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChanges": "Save Changes",
+  "splitSavedMessage": "Itemized receipt saved locally to Drift & Outbox"
 }

@@ -306,7 +306,7 @@ All IDs are `TextColumn` (client-generated UUID v4). All monetary fields are `In
 
 ### Phase 3: AI Receipt Scanner (Gemini via Supabase Edge Function) & Interactive Split Canvas
 
-**Status:** `[ ] Not Started`
+**Status:** `[x] Completed`
 
 #### 3.1 Goal & Portfolio Value
 Implement the signature portfolio showcase feature: secure Multimodal Gemini AI receipt parsing via Supabase Edge Function + interactive Drag-and-Drop & Tap-to-Assign Split Canvas with live Largest Remainder tax/service allocation (matching Prototype Screen 3).
@@ -370,12 +370,12 @@ Implement the signature portfolio showcase feature: secure Multimodal Gemini AI 
    - `SplitCanvasConfirmed(paidByMemberId)` (`droppable()`) -> delegates math to `ItemizedReceiptSplitStrategy`, verifies `sum(memberTotals) == receiptGrandTotal`, saves Expense + Items + Splits atomically to Drift + `sync_outbox`.
 
 #### 3.4 Agent Execution Checklist
-- [ ] Verify Interactions API structured output syntax via Gemini Docs MCP.
-- [ ] Implement `supabase/functions/parse-receipt/index.ts` with JWT auth, size/MIME guard, `@google/genai`, and `gemini-4-hydrogen`.
-- [ ] Implement `ReceiptImageCompressor` and `ParsedReceiptDto` (freezed + json_serializable).
-- [ ] Implement `ReceiptScannerBloc` (`droppable()`) and `SplitCanvasBloc` (`droppable()` on confirm).
-- [ ] Implement `ReceiptScannerPage` and `SplitCanvasPage` with `Draggable<String>` / `DragTarget<String>`, tap-to-assign, haptic feedback, and live invariant badge (`0.00 diff`).
-- [ ] Add "Try Sample Bilingual Receipt" action for instant offline portfolio demonstration.
+- [x] Verify Interactions API structured output syntax via Gemini Docs MCP.
+- [x] Implement `supabase/functions/parse-receipt/index.ts` with JWT auth, size/MIME guard, `@google/genai`, and `gemini-4-hydrogen`.
+- [x] Implement `ReceiptImageCompressor` and `ParsedReceiptDto` (freezed + json_serializable).
+- [x] Implement `ReceiptScannerBloc` (`droppable()`) and `SplitCanvasBloc` (`droppable()` on confirm).
+- [x] Implement `ReceiptScannerPage` and `SplitCanvasPage` with `Draggable<String>` / `DragTarget<String>`, tap-to-assign, haptic feedback, and live invariant badge (`0.00 diff`).
+- [x] Add "Try Sample Bilingual Receipt" action for instant offline portfolio demonstration.
 
 #### 3.5 Testing & Verification Plan
 - `test/features/receipt_scanner/data/parsed_receipt_dto_test.dart`: deserialization of Arabic/English receipt JSON + validation of missing/negative fields.

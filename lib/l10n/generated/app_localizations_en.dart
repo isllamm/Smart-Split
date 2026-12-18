@@ -226,4 +226,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToDashboard => 'Back to Dashboard';
+
+  @override
+  String get receiptScannerTitle => 'AI Receipt Scanner';
+
+  @override
+  String get scannerSubtitle =>
+      'Capture or upload a receipt to extract items, tax, and service via Gemini 4 Hydrogen Edge Function.';
+
+  @override
+  String get captureReceiptCamera => 'Capture Photo';
+
+  @override
+  String get pickReceiptGallery => 'Choose from Gallery';
+
+  @override
+  String get trySampleReceipt => 'Try Sample Bilingual Receipt';
+
+  @override
+  String get scanningReceiptMessage =>
+      'Parsing receipt with Gemini 4 Hydrogen...';
+
+  @override
+  String get demoFixtureBadge => 'Sample Receipt · Offline Demo';
+
+  @override
+  String get splitCanvasTitle => 'Interactive Split Canvas';
+
+  @override
+  String aiConfidenceBadge(int percent) {
+    return 'Gemini 4 Hydrogen · $percent% confidence';
+  }
+
+  @override
+  String get subtotalMismatchWarning =>
+      'Reported subtotal differed from extracted items. Totals are recalculated live from the editable lines below.';
+
+  @override
+  String get tapOrDragHint =>
+      'Tap an item for selected member, drag onto a member card, or tap Split All.';
+
+  @override
+  String get splitAll => 'Split All';
+
+  @override
+  String get unassignedLabel => 'Unassigned';
+
+  @override
+  String get includeTaxLabel => 'Tax/VAT';
+
+  @override
+  String get includeServiceLabel => 'Service';
+
+  @override
+  String get discountLabel => 'Discount';
+
+  @override
+  String get receiptTotalLabel => 'Receipt Total';
+
+  @override
+  String get invariantOkLabel =>
+      'Invariant Verified: Sum of shares == Receipt Total (0.00 diff)';
+
+  @override
+  String get invariantWarnLabel =>
+      'Assign every item so all shares reconcile to 0.00 diff';
+
+  @override
+  String get confirmSplitButton => 'Save Split to Group';
+
+  @override
+  String get editItemTitle => 'Edit Receipt Item';
+
+  @override
+  String get itemNameLabel => 'Item Name';
+
+  @override
+  String itemPriceLabel(String currency) {
+    return 'Line Total ($currency)';
+  }
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get splitSavedMessage =>
+      'Itemized receipt saved locally to Drift & Outbox';
 }

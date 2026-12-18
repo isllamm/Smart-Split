@@ -26,6 +26,17 @@ import 'package:smart_split/features/groups/domain/usecases/watch_groups_use_cas
 import 'package:smart_split/features/groups/presentation/bloc/group_detail_bloc.dart';
 import 'package:smart_split/features/groups/presentation/bloc/groups_list_bloc.dart';
 import 'package:smart_split/features/groups/presentation/cubit/group_filter_cubit.dart';
+import 'package:smart_split/features/receipt_scanner/data/datasources/receipt_image_compressor.dart';
+import 'package:smart_split/features/receipt_scanner/data/datasources/receipt_scanner_demo_fixture_datasource.dart';
+import 'package:smart_split/features/receipt_scanner/data/datasources/receipt_scanner_remote_datasource.dart';
+import 'package:smart_split/features/receipt_scanner/data/repositories/receipt_scanner_repository_impl.dart';
+import 'package:smart_split/features/receipt_scanner/domain/repositories/receipt_scanner_repository.dart';
+import 'package:smart_split/features/receipt_scanner/domain/usecases/commit_split_receipt_use_case.dart';
+import 'package:smart_split/features/receipt_scanner/domain/usecases/load_sample_receipt_use_case.dart';
+import 'package:smart_split/features/receipt_scanner/domain/usecases/parse_receipt_use_case.dart';
+import 'package:smart_split/features/receipt_scanner/presentation/bloc/receipt_scanner_bloc.dart';
+import 'package:smart_split/features/receipt_scanner/presentation/bloc/split_canvas_bloc.dart';
+import 'package:smart_split/features/receipt_scanner/presentation/services/receipt_image_picker_service.dart';
 import 'package:smart_split/features/settlement/data/repositories/settlement_repository_impl.dart';
 import 'package:smart_split/features/settlement/domain/repositories/settlement_repository.dart';
 import 'package:smart_split/features/settlement/domain/services/balance_calculator.dart';
@@ -34,14 +45,18 @@ import 'package:smart_split/features/settlement/domain/usecases/record_settlemen
 import 'package:smart_split/features/settlement/domain/usecases/simplify_group_debts_use_case.dart';
 import 'package:smart_split/features/settlement/domain/usecases/watch_group_settlement_summary_use_case.dart';
 import 'package:smart_split/features/settlement/presentation/bloc/settlement_bloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 /// Global service locator instance.
 final GetIt sl = GetIt.instance;
 
-/// Registers Phase 1 & Phase 2 dependencies, Drift SSOT database, DAOs,
-/// repositories, use cases, BLoCs, Cubits, and router.
-Future<void> configureDependencies({AppDatabase? database}) async {
+/// Registers Phase 1, 2 & 3 dependencies, Drift SSOT database, optional
+/// Supabase client, DAOs, repositories, use cases, BLoCs, Cubits, and router.
+Future<void> configureDependencies({
+  AppDatabase? database,
+  SupabaseClient? supabaseClient,
+}) async {
   if (sl.isRegistered<AppRouter>()) {
     return;
   }
@@ -152,7 +167,53 @@ Future<void> configureDependencies({AppDatabase? database}) async {
         addManualExpenseUseCase: sl<AddManualExpenseUseCase>(),
       ),
     )
+    // Receipt Scanner Datasources, Repository & UseCases (Phase 3)
+    ..registerLazySingleton<ReceiptImageCompressor>(
+      FlutterReceiptImageCompressor.new,
+    )
+    ..registerLazySingleton<ReceiptImagePickerService>(
+      ImagePickerReceiptService.new,
+    )
+    ..registerLazySingleton<ReceiptScannerRemoteDataSource>(
+      () => SupabaseReceiptScannerRemoteDataSource(supabaseClient),
+    )
+    ..registerLazySingleton<ReceiptScannerDemoFixtureDataSource>(
+      () => ReceiptScannerDemoFixtureDataSource(sl<Uuid>()),
+    )
+    ..registerLazySingleton<ReceiptScannerRepository>(
+      () => ReceiptScannerRepositoryImpl(
+        compressor: sl<ReceiptImageCompressor>(),
+        remoteDataSource: sl<ReceiptScannerRemoteDataSource>(),
+        demoFixtureDataSource: sl<ReceiptScannerDemoFixtureDataSource>(),
+        uuid: sl<Uuid>(),
+      ),
+    )
+    ..registerLazySingleton<ParseReceiptUseCase>(
+      () => ParseReceiptUseCase(sl<ReceiptScannerRepository>()),
+    )
+    ..registerLazySingleton<LoadSampleReceiptUseCase>(
+      () => LoadSampleReceiptUseCase(sl<ReceiptScannerRepository>()),
+    )
+    ..registerLazySingleton<CommitSplitReceiptUseCase>(
+      () => CommitSplitReceiptUseCase(
+        expenseRepository: sl<ExpenseRepository>(),
+        itemizedStrategy: sl<ItemizedReceiptSplitStrategy>(),
+      ),
+    )
     // Screen-scoped BLoCs & Cubits (Factory)
+    ..registerFactory<ReceiptScannerBloc>(
+      () => ReceiptScannerBloc(
+        imagePicker: sl<ReceiptImagePickerService>(),
+        parseReceipt: sl<ParseReceiptUseCase>(),
+        loadSampleReceipt: sl<LoadSampleReceiptUseCase>(),
+      ),
+    )
+    ..registerFactory<SplitCanvasBloc>(
+      () => SplitCanvasBloc(
+        itemizedStrategy: sl<ItemizedReceiptSplitStrategy>(),
+        commitSplitReceipt: sl<CommitSplitReceiptUseCase>(),
+      ),
+    )
     ..registerFactory<GroupsListBloc>(
       () => GroupsListBloc(
         watchDashboardSummaries: sl<WatchDashboardSummariesUseCase>(),
