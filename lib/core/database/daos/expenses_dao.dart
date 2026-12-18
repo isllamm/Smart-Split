@@ -141,4 +141,29 @@ class ExpensesDao extends DatabaseAccessor<AppDatabase>
       await into(syncOutboxTable).insert(outboxEntry);
     });
   }
+
+  /// Returns an expense row by [id], including soft-deleted rows for LWW sync.
+  Future<ExpensesTableData?> getExpenseRowById(String id) {
+    return (select(
+      expensesTable,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  /// Atomically upserts a remote expense along with its splits and line items
+  /// without adding an outbox entry.
+  Future<void> upsertExpenseAggregateFromRemote({
+    required ExpensesTableCompanion expense,
+    required List<ExpenseSplitsTableCompanion> splits,
+    required List<ExpenseItemsTableCompanion> items,
+  }) {
+    return transaction(() async {
+      await into(expensesTable).insertOnConflictUpdate(expense);
+      for (final split in splits) {
+        await into(expenseSplitsTable).insertOnConflictUpdate(split);
+      }
+      for (final item in items) {
+        await into(expenseItemsTable).insertOnConflictUpdate(item);
+      }
+    });
+  }
 }

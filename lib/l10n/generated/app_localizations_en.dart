@@ -312,4 +312,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get splitSavedMessage =>
       'Itemized receipt saved locally to Drift & Outbox';
+
+  @override
+  String get accountTitle => 'Account & Cloud Sync';
+
+  @override
+  String get signInLabel => 'Sign In';
+
+  @override
+  String get signUpLabel => 'Create Account';
+
+  @override
+  String get signOutLabel => 'Sign Out';
+
+  @override
+  String get emailLabel => 'Email Address';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get displayNameLabel => 'Display Name';
+
+  @override
+  String get continueAsGuestLabel => 'Continue Offline as Guest';
+
+  @override
+  String get guestModeStatus => 'Offline Guest Mode';
+
+  @override
+  String get signedInStatus => 'Signed In';
+
+  @override
+  String get authSubtitleCloud =>
+      'Sign in to sync groups across devices and scan receipts with Gemini 4 Hydrogen.';
+
+  @override
+  String get authSubtitleOffline =>
+      'Supabase is not configured in this build. All data stays safely in local Drift SQLite.';
+
+  @override
+  String get cloudNotConfiguredNotice =>
+      'Provide SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY via --dart-define to enable cloud auth.';
+
+  @override
+  String get cloudSyncReadyLabel => 'Cloud sync & Realtime active';
+
+  @override
+  String get syncNowLabel => 'Sync Now';
+
+  @override
+  String get syncOfflineLabel => 'Offline';
+
+  @override
+  String get syncingLabel => 'Syncing...';
+
+  @override
+  String get syncSyncedLabel => 'Synced';
+
+  @override
+  String guestDataMigratedMessage(int count) {
+    return 'Linked $count local groups to your account';
+  }
+
+  @override
+  String get joinGroupTitle => 'Join Group';
+
+  @override
+  String get joinGroupSubtitle =>
+      'Enter your display name to join this shared Smart Split ledger.';
+
+  @override
+  String get joinGroupButton => 'Join Group';
 }

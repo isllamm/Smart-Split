@@ -38,4 +38,18 @@ class SettlementsDao extends DatabaseAccessor<AppDatabase>
       await into(syncOutboxTable).insert(outboxEntry);
     });
   }
+
+  /// Returns a settlement row by [id], including soft-deleted rows for LWW.
+  Future<SettlementsTableData?> getSettlementRowById(String id) {
+    return (select(
+      settlementsTable,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  /// Inserts or updates a remote settlement without adding an outbox entry.
+  Future<void> upsertSettlementFromRemote(
+    SettlementsTableCompanion settlement,
+  ) async {
+    await into(settlementsTable).insertOnConflictUpdate(settlement);
+  }
 }

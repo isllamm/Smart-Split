@@ -634,6 +634,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Itemized receipt saved locally to Drift & Outbox'**
   String get splitSavedMessage;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Cloud Sync'**
+  String get accountTitle;
+
+  /// No description provided for @signInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signInLabel;
+
+  /// No description provided for @signUpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get signUpLabel;
+
+  /// No description provided for @signOutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOutLabel;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @displayNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name'**
+  String get displayNameLabel;
+
+  /// No description provided for @continueAsGuestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Offline as Guest'**
+  String get continueAsGuestLabel;
+
+  /// No description provided for @guestModeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Guest Mode'**
+  String get guestModeStatus;
+
+  /// No description provided for @signedInStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed In'**
+  String get signedInStatus;
+
+  /// No description provided for @authSubtitleCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync groups across devices and scan receipts with Gemini 4 Hydrogen.'**
+  String get authSubtitleCloud;
+
+  /// No description provided for @authSubtitleOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Supabase is not configured in this build. All data stays safely in local Drift SQLite.'**
+  String get authSubtitleOffline;
+
+  /// No description provided for @cloudNotConfiguredNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY via --dart-define to enable cloud auth.'**
+  String get cloudNotConfiguredNotice;
+
+  /// No description provided for @cloudSyncReadyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync & Realtime active'**
+  String get cloudSyncReadyLabel;
+
+  /// No description provided for @syncNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync Now'**
+  String get syncNowLabel;
+
+  /// No description provided for @syncOfflineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get syncOfflineLabel;
+
+  /// No description provided for @syncingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get syncingLabel;
+
+  /// No description provided for @syncSyncedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get syncSyncedLabel;
+
+  /// No description provided for @guestDataMigratedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked {count} local groups to your account'**
+  String guestDataMigratedMessage(int count);
+
+  /// No description provided for @joinGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Group'**
+  String get joinGroupTitle;
+
+  /// No description provided for @joinGroupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your display name to join this shared Smart Split ledger.'**
+  String get joinGroupSubtitle;
+
+  /// No description provided for @joinGroupButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Group'**
+  String get joinGroupButton;
 }
 
 class _AppLocalizationsDelegate

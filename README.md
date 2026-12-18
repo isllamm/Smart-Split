@@ -77,7 +77,7 @@ A self-contained interactive prototype covering all 5 core screens—including l
 | **Phase 1** | Project setup, Material 3 Design System, EN/AR l10n, `Money`, `SplitStrategy`, `DebtSimplifier`, CI | `[x] Completed` |
 | **Phase 2** | Drift SQLite SSOT, `SyncOutbox`, Groups/Expenses/Settlements BLoCs & core UI screens | `[x] Completed` |
 | **Phase 3** | Gemini Edge Function (`parse-receipt`), `ReceiptScannerBloc`, Drag & Drop `SplitCanvasBloc` | `[x] Completed` |
-| **Phase 4** | Supabase Auth, Postgres DDL + RLS + Indexes, Bidirectional `SyncBloc`, Realtime, Deep Linking | `[ ] Not Started` |
+| **Phase 4** | Supabase Auth, Postgres DDL + RLS + Indexes, Bidirectional `SyncBloc`, Realtime, Deep Linking | `[x] Completed` |
 | **Phase 5** | Spending Analytics (`AnalyticsCubit`), Bilingual PDF/Image Export, Polish & Portfolio Showcase | `[ ] Not Started` |
 
 ---

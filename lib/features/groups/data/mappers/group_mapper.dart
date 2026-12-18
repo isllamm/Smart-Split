@@ -47,6 +47,7 @@ abstract final class GroupMapper {
     required String inviteCode,
     required DateTime createdAt,
     required DateTime updatedAt,
+    String? createdByUserId,
     DateTime? deletedAt,
   }) {
     return {
@@ -54,6 +55,7 @@ abstract final class GroupMapper {
       'name': name,
       'currency_code': currencyCode,
       'invite_code': inviteCode,
+      'created_by_user_id': ?createdByUserId,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
       if (deletedAt != null) 'deleted_at': deletedAt.toIso8601String(),
@@ -69,15 +71,19 @@ abstract final class GroupMapper {
     required bool isCurrentUser,
     required DateTime createdAt,
     required DateTime updatedAt,
+    String? userId,
+    DateTime? deletedAt,
   }) {
     return {
       'id': id,
       'group_id': groupId,
+      'user_id': ?userId,
       'display_name': displayName,
       'avatar_color_hex': avatarColorHex,
       'is_current_user': isCurrentUser,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
+      if (deletedAt != null) 'deleted_at': deletedAt.toIso8601String(),
     };
   }
 }

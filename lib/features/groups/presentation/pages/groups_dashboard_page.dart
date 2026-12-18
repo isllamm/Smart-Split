@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_split/core/constants/route_names.dart';
 import 'package:smart_split/core/domain/money.dart';
 import 'package:smart_split/core/l10n/locale_cubit.dart';
 import 'package:smart_split/core/theme/app_colors_extension.dart';
@@ -12,6 +13,9 @@ import 'package:smart_split/features/groups/presentation/bloc/groups_list_event.
 import 'package:smart_split/features/groups/presentation/bloc/groups_list_state.dart';
 import 'package:smart_split/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:smart_split/features/groups/presentation/widgets/member_avatar_badge.dart';
+import 'package:smart_split/features/sync/presentation/bloc/sync_bloc.dart';
+import 'package:smart_split/features/sync/presentation/bloc/sync_event.dart';
+import 'package:smart_split/features/sync/presentation/bloc/sync_state.dart';
 import 'package:smart_split/l10n/generated/app_localizations.dart';
 
 /// Prototype Screen 1: Offline-first Groups Dashboard displaying cross-group
@@ -44,6 +48,12 @@ class GroupsDashboardPage extends StatelessWidget {
             title: Text(l10n.appTitle),
             actions: [
               _OutboxStatusChip(pendingCount: state.pendingSyncCount),
+              IconButton(
+                key: const ValueKey('open_auth_button'),
+                tooltip: l10n.accountTitle,
+                onPressed: () => context.push(RouteNames.auth),
+                icon: const Icon(Icons.account_circle_outlined),
+              ),
               IconButton(
                 tooltip: isDark ? l10n.themeLight : l10n.themeDark,
                 onPressed: () => context.read<ThemeCubit>().toggleTheme(),
@@ -154,38 +164,62 @@ class _OutboxStatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.appColors;
-    final hasPending = pendingCount > 0;
-    final badgeColor = hasPending ? colors.warning : colors.owedPositive;
 
-    return Container(
-      margin: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: badgeColor.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 7,
-            height: 7,
+    return BlocBuilder<SyncBloc, SyncState>(
+      buildWhen: (prev, curr) =>
+          prev.status != curr.status || prev.isOnline != curr.isOnline,
+      builder: (context, syncState) {
+        final hasPending = pendingCount > 0;
+        final isOffline = !syncState.isOnline;
+        final badgeColor = isOffline
+            ? colors.debtNegative
+            : (hasPending ? colors.warning : colors.owedPositive);
+
+        final label = isOffline
+            ? l10n.syncOfflineLabel
+            : (syncState.status == SyncStatus.syncing
+                  ? l10n.syncingLabel
+                  : (hasPending
+                        ? l10n.pendingSyncCount(pendingCount)
+                        : l10n.syncedLabel));
+
+        return InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () => context.read<SyncBloc>().add(const SyncTriggered()),
+          child: Container(
+            margin: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs,
+            ),
             decoration: BoxDecoration(
-              color: badgeColor,
-              shape: BoxShape.circle,
+              color: badgeColor.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: badgeColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: badgeColor,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(width: AppSpacing.xs),
-          Text(
-            hasPending ? l10n.pendingSyncCount(pendingCount) : l10n.syncedLabel,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: badgeColor, fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

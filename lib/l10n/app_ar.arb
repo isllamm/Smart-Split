@@ -166,5 +166,34 @@
     }
   },
   "saveChanges": "حفظ التعديل",
-  "splitSavedMessage": "تم حفظ الفاتورة المفصّلة محلياً في Drift و Outbox"
+  "splitSavedMessage": "تم حفظ الفاتورة المفصّلة محلياً في Drift و Outbox",
+  "accountTitle": "الحساب والمزامنة السحابية",
+  "signInLabel": "تسجيل الدخول",
+  "signUpLabel": "إنشاء حساب",
+  "signOutLabel": "تسجيل الخروج",
+  "emailLabel": "البريد الإلكتروني",
+  "passwordLabel": "كلمة المرور",
+  "displayNameLabel": "الاسم المعروض",
+  "continueAsGuestLabel": "المتابعة بدون إنترنت كضيف",
+  "guestModeStatus": "وضع الضيف المحلي",
+  "signedInStatus": "تم تسجيل الدخول",
+  "authSubtitleCloud": "سجل الدخول لمزامنة المجموعات بين أجهزتك ومسح الفواتير بـ Gemini 4 Hydrogen.",
+  "authSubtitleOffline": "لم يتم ضبط Supabase في هذه النسخة. بياناتك محفوظة محليًا بأمان داخل Drift SQLite.",
+  "cloudNotConfiguredNotice": "أضف SUPABASE_URL و SUPABASE_PUBLISHABLE_KEY عبر --dart-define لتفعيل المزامنة السحابية.",
+  "cloudSyncReadyLabel": "المزامنة السحابية والتحديث اللحظي مفعلان",
+  "syncNowLabel": "مزامنة الآن",
+  "syncOfflineLabel": "بدون إنترنت",
+  "syncingLabel": "جارٍ المزامنة...",
+  "syncSyncedLabel": "تمت المزامنة",
+  "guestDataMigratedMessage": "تم ربط {count} مجموعات محلية بحسابك",
+  "@guestDataMigratedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "joinGroupTitle": "الانضمام لمجموعة",
+  "joinGroupSubtitle": "اكتب اسمك للانضمام إلى دفتر Smart Split المشترك.",
+  "joinGroupButton": "انضمام للمجموعة"
 }

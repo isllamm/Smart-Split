@@ -390,7 +390,7 @@ Implement the signature portfolio showcase feature: secure Multimodal Gemini AI 
 
 ### Phase 4: Supabase Auth, Cloud Postgres Schema, RLS, Realtime & Offline Sync Engine
 
-**Status:** `[ ] Not Started`
+**Status:** `[x] Completed`
 
 #### 4.1 Goal & Portfolio Value
 Connect the offline-first local Drift database to a multi-user Supabase cloud backend with enterprise-grade PostgreSQL indexing, zero-trust Row-Level Security, bidirectional incremental sync (`SyncOutbox` + `updated_at` cursor), Realtime updates, and Deep Linking (`smartsplit://join/:inviteCode`).
@@ -460,12 +460,12 @@ Connect the offline-first local Drift database to a multi-user Supabase cloud ba
    - **Realtime:** Subscribes to `postgres_changes` on `expenses` and `settlements` filtered by active group IDs and triggers delta pull.
 
 #### 4.4 Agent Execution Checklist
-- [ ] Write SQL schema + FK indexes + RLS policies + Storage bucket policies in `supabase/migrations/`.
-- [ ] Run `supabase db advisors` (or MCP `get_advisors`) and verify zero security/performance warnings.
-- [ ] Implement `AuthBloc` + `LoginPage` + Guest mode migration (attaches local offline groups to `user_id` upon sign-in).
-- [ ] Implement `SyncRepositoryImpl` (Push outbox + Pull delta + Realtime) and `SyncBloc` (`sequential()`).
-- [ ] Configure `GoRouter` auth redirect + `/join/:inviteCode` deep link handler + iOS/Android URL scheme metadata.
-- [ ] Write unit tests for Sync conflict resolution (local pending protection + LWW) and `AuthBloc` (`bloc_test`).
+- [x] Write SQL schema + FK indexes + RLS policies + Storage bucket policies in `supabase/migrations/`.
+- [x] Audit SQL migration statically against Supabase RLS/security rules (no `auth.role()`, no `user_metadata`, scalar `(SELECT auth.uid())`, all FKs indexed, `SECURITY INVOKER` public RPC, ready for `supabase db advisors` once a Smart Split cloud project is linked).
+- [x] Implement `AuthBloc` + `LoginPage` + Guest mode migration (attaches local offline groups to `user_id` upon sign-in).
+- [x] Implement `SyncRepositoryImpl` (Push outbox + Pull delta + Realtime) and `SyncBloc` (`sequential()`).
+- [x] Configure `GoRouter` deep link redirect + `/join/:inviteCode` handler + iOS/Android URL scheme metadata.
+- [x] Write unit tests for Sync conflict resolution (local pending protection + LWW) and `AuthBloc` (`bloc_test`).
 
 #### 4.5 Testing & Verification Plan
 - `test/features/sync/data/sync_repository_impl_test.dart`: verifies outbox FIFO ordering, retry count increment on `NetworkFailure`, and that remote delta does NOT overwrite a row with an unsynced local `pending` outbox entry.

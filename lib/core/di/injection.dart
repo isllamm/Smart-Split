@@ -5,8 +5,18 @@ import 'package:smart_split/core/database/daos/groups_dao.dart';
 import 'package:smart_split/core/database/daos/settlements_dao.dart';
 import 'package:smart_split/core/database/daos/sync_outbox_dao.dart';
 import 'package:smart_split/core/l10n/locale_cubit.dart';
+import 'package:smart_split/core/network/connectivity_service.dart';
 import 'package:smart_split/core/router/app_router.dart';
 import 'package:smart_split/core/theme/theme_cubit.dart';
+import 'package:smart_split/features/auth/data/datasources/supabase_auth_datasource.dart';
+import 'package:smart_split/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:smart_split/features/auth/domain/repositories/auth_repository.dart';
+import 'package:smart_split/features/auth/domain/usecases/link_guest_data_use_case.dart';
+import 'package:smart_split/features/auth/domain/usecases/sign_in_use_case.dart';
+import 'package:smart_split/features/auth/domain/usecases/sign_out_use_case.dart';
+import 'package:smart_split/features/auth/domain/usecases/sign_up_use_case.dart';
+import 'package:smart_split/features/auth/domain/usecases/watch_auth_state_use_case.dart';
+import 'package:smart_split/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:smart_split/features/expenses/data/repositories/expense_repository_impl.dart';
 import 'package:smart_split/features/expenses/domain/repositories/expense_repository.dart';
 import 'package:smart_split/features/expenses/domain/strategies/split_strategy.dart';
@@ -19,6 +29,7 @@ import 'package:smart_split/features/groups/data/seed/demo_data_seeder.dart';
 import 'package:smart_split/features/groups/domain/repositories/group_repository.dart';
 import 'package:smart_split/features/groups/domain/usecases/add_group_member_use_case.dart';
 import 'package:smart_split/features/groups/domain/usecases/create_group_use_case.dart';
+import 'package:smart_split/features/groups/domain/usecases/join_group_by_invite_code_use_case.dart';
 import 'package:smart_split/features/groups/domain/usecases/soft_delete_group_use_case.dart';
 import 'package:smart_split/features/groups/domain/usecases/watch_dashboard_summaries_use_case.dart';
 import 'package:smart_split/features/groups/domain/usecases/watch_group_by_id_use_case.dart';
@@ -26,6 +37,7 @@ import 'package:smart_split/features/groups/domain/usecases/watch_groups_use_cas
 import 'package:smart_split/features/groups/presentation/bloc/group_detail_bloc.dart';
 import 'package:smart_split/features/groups/presentation/bloc/groups_list_bloc.dart';
 import 'package:smart_split/features/groups/presentation/cubit/group_filter_cubit.dart';
+import 'package:smart_split/features/groups/presentation/cubit/join_group_cubit.dart';
 import 'package:smart_split/features/receipt_scanner/data/datasources/receipt_image_compressor.dart';
 import 'package:smart_split/features/receipt_scanner/data/datasources/receipt_scanner_demo_fixture_datasource.dart';
 import 'package:smart_split/features/receipt_scanner/data/datasources/receipt_scanner_remote_datasource.dart';
@@ -45,17 +57,27 @@ import 'package:smart_split/features/settlement/domain/usecases/record_settlemen
 import 'package:smart_split/features/settlement/domain/usecases/simplify_group_debts_use_case.dart';
 import 'package:smart_split/features/settlement/domain/usecases/watch_group_settlement_summary_use_case.dart';
 import 'package:smart_split/features/settlement/presentation/bloc/settlement_bloc.dart';
+import 'package:smart_split/features/sync/data/datasources/remote_sync_datasource.dart';
+import 'package:smart_split/features/sync/data/repositories/sync_repository_impl.dart';
+import 'package:smart_split/features/sync/domain/repositories/sync_repository.dart';
+import 'package:smart_split/features/sync/domain/usecases/pull_deltas_use_case.dart';
+import 'package:smart_split/features/sync/domain/usecases/sync_outbox_use_case.dart';
+import 'package:smart_split/features/sync/domain/usecases/watch_pending_outbox_count_use_case.dart';
+import 'package:smart_split/features/sync/domain/usecases/watch_realtime_changes_use_case.dart';
+import 'package:smart_split/features/sync/presentation/bloc/sync_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 /// Global service locator instance.
 final GetIt sl = GetIt.instance;
 
-/// Registers Phase 1, 2 & 3 dependencies, Drift SSOT database, optional
-/// Supabase client, DAOs, repositories, use cases, BLoCs, Cubits, and router.
+/// Registers Phase 1–4 dependencies, Drift SSOT database, optional Supabase
+/// client, connectivity monitor, auth & sync engines, DAOs, repositories,
+/// use cases, BLoCs, Cubits, and router.
 Future<void> configureDependencies({
   AppDatabase? database,
   SupabaseClient? supabaseClient,
+  ConnectivityService? connectivityService,
 }) async {
   if (sl.isRegistered<AppRouter>()) {
     return;
@@ -66,6 +88,13 @@ Future<void> configureDependencies({
     ..registerLazySingleton<ThemeCubit>(ThemeCubit.new)
     ..registerLazySingleton<LocaleCubit>(LocaleCubit.new)
     ..registerLazySingleton<Uuid>(Uuid.new)
+    ..registerLazySingleton<ConnectivityService>(
+      () =>
+          connectivityService ??
+          (database != null
+              ? const AlwaysOnlineConnectivityService()
+              : ConnectivityPlusService()),
+    )
     ..registerLazySingleton<AppDatabase>(
       () => database ?? AppDatabase.open(),
       dispose: (db) => db.close(),
@@ -239,6 +268,80 @@ Future<void> configureDependencies({
       () => SettlementBloc(
         watchSettlementSummary: sl<WatchGroupSettlementSummaryUseCase>(),
         recordSettlement: sl<RecordSettlementUseCase>(),
+      ),
+    )
+    // Auth & Sync (Phase 4)
+    ..registerLazySingleton<AuthRemoteDataSource>(
+      () => SupabaseAuthDataSource(supabaseClient),
+    )
+    ..registerLazySingleton<AuthRepository>(
+      () => AuthRepositoryImpl(
+        remoteDataSource: sl<AuthRemoteDataSource>(),
+        groupsDao: sl<GroupsDao>(),
+        uuid: sl<Uuid>(),
+      ),
+    )
+    ..registerLazySingleton<WatchAuthStateUseCase>(
+      () => WatchAuthStateUseCase(sl<AuthRepository>()),
+    )
+    ..registerLazySingleton<SignInUseCase>(
+      () => SignInUseCase(sl<AuthRepository>()),
+    )
+    ..registerLazySingleton<SignUpUseCase>(
+      () => SignUpUseCase(sl<AuthRepository>()),
+    )
+    ..registerLazySingleton<SignOutUseCase>(
+      () => SignOutUseCase(sl<AuthRepository>()),
+    )
+    ..registerLazySingleton<LinkGuestDataUseCase>(
+      () => LinkGuestDataUseCase(sl<AuthRepository>()),
+    )
+    ..registerFactory<AuthBloc>(
+      () => AuthBloc(
+        watchAuthState: sl<WatchAuthStateUseCase>(),
+        signIn: sl<SignInUseCase>(),
+        signUp: sl<SignUpUseCase>(),
+        signOut: sl<SignOutUseCase>(),
+        linkGuestData: sl<LinkGuestDataUseCase>(),
+      ),
+    )
+    ..registerLazySingleton<RemoteSyncDataSource>(
+      () => SupabaseSyncDataSource(supabaseClient),
+    )
+    ..registerLazySingleton<SyncRepository>(
+      () => SyncRepositoryImpl(
+        remoteDataSource: sl<RemoteSyncDataSource>(),
+        outboxDao: sl<SyncOutboxDao>(),
+        groupsDao: sl<GroupsDao>(),
+        expensesDao: sl<ExpensesDao>(),
+        settlementsDao: sl<SettlementsDao>(),
+      ),
+    )
+    ..registerLazySingleton<SyncOutboxUseCase>(
+      () => SyncOutboxUseCase(sl<SyncRepository>()),
+    )
+    ..registerLazySingleton<PullDeltasUseCase>(
+      () => PullDeltasUseCase(sl<SyncRepository>()),
+    )
+    ..registerLazySingleton<WatchPendingOutboxCountUseCase>(
+      () => WatchPendingOutboxCountUseCase(sl<SyncRepository>()),
+    )
+    ..registerLazySingleton<WatchRealtimeChangesUseCase>(
+      () => WatchRealtimeChangesUseCase(sl<SyncRepository>()),
+    )
+    ..registerLazySingleton<JoinGroupByInviteCodeUseCase>(
+      () => JoinGroupByInviteCodeUseCase(sl<SyncRepository>()),
+    )
+    ..registerFactory<JoinGroupCubit>(
+      () => JoinGroupCubit(sl<JoinGroupByInviteCodeUseCase>()),
+    )
+    ..registerFactory<SyncBloc>(
+      () => SyncBloc(
+        syncOutbox: sl<SyncOutboxUseCase>(),
+        pullDeltas: sl<PullDeltasUseCase>(),
+        watchPendingCount: sl<WatchPendingOutboxCountUseCase>(),
+        watchRealtimeChanges: sl<WatchRealtimeChangesUseCase>(),
+        connectivityService: sl<ConnectivityService>(),
       ),
     )
     ..registerLazySingleton<AppRouter>(AppRouter.new);

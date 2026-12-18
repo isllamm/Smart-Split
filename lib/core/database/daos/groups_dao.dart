@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:smart_split/core/database/app_database.dart';
 import 'package:smart_split/core/database/tables/expense_splits_table.dart';
@@ -147,5 +149,143 @@ class GroupsDao extends DatabaseAccessor<AppDatabase> with _$GroupsDaoMixin {
               ..limit(1))
             .getSingleOrNull();
     return settlement != null;
+  }
+
+  /// Returns IDs of all active groups.
+  Future<List<String>> getActiveGroupIds() async {
+    final rows = await (select(
+      groupsTable,
+    )..where((t) => t.deletedAt.isNull())).get();
+    return [for (final row in rows) row.id];
+  }
+
+  /// Returns a group row by [id], including soft-deleted rows for LWW sync.
+  Future<GroupsTableData?> getGroupRowById(String id) {
+    return (select(
+      groupsTable,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  /// Returns a group member row by [id], including soft-deleted rows.
+  Future<GroupMembersTableData?> getMemberRowById(String id) {
+    return (select(
+      groupMembersTable,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  /// Finds an active group by normalized [inviteCode].
+  Future<GroupsTableData?> findGroupByInviteCode(String inviteCode) async {
+    final normalized = inviteCode.trim().toUpperCase();
+    final rows = await (select(
+      groupsTable,
+    )..where((t) => t.deletedAt.isNull())).get();
+    for (final row in rows) {
+      if (row.inviteCode.trim().toUpperCase() == normalized) {
+        return row;
+      }
+    }
+    return null;
+  }
+
+  /// Inserts or updates a remote group snapshot without adding an outbox row.
+  Future<void> upsertGroupFromRemote(GroupsTableCompanion group) async {
+    await into(groupsTable).insertOnConflictUpdate(group);
+  }
+
+  /// Inserts or updates a remote member snapshot without adding an outbox row.
+  Future<void> upsertMemberFromRemote(GroupMembersTableCompanion member) async {
+    await into(groupMembersTable).insertOnConflictUpdate(member);
+  }
+
+  /// Attaches guest local groups and current-user members to [userId] and
+  /// enqueues fresh outbox upserts so ownership migrates cleanly on sign-in.
+  Future<int> claimGuestRecordsForUser({
+    required String userId,
+    required DateTime now,
+    required String Function() nextUuid,
+    String? displayName,
+  }) {
+    final utcNow = now.toUtc();
+    return transaction(() async {
+      final guestGroups = await (select(
+        groupsTable,
+      )..where((t) => t.createdByUserId.isNull())).get();
+
+      for (final group in guestGroups) {
+        await (update(groupsTable)..where((t) => t.id.equals(group.id))).write(
+          GroupsTableCompanion(
+            createdByUserId: Value(userId),
+            updatedAt: Value(utcNow),
+            syncStatus: const Value('pending'),
+          ),
+        );
+        await into(syncOutboxTable).insert(
+          SyncOutboxTableCompanion.insert(
+            id: nextUuid(),
+            entityType: 'groups',
+            entityId: group.id,
+            operation: 'upsert',
+            payloadJson: jsonEncode({
+              'id': group.id,
+              'name': group.name,
+              'currency_code': group.currencyCode,
+              'invite_code': group.inviteCode,
+              'created_by_user_id': userId,
+              'created_at': group.createdAt.toUtc().toIso8601String(),
+              'updated_at': utcNow.toIso8601String(),
+              if (group.deletedAt != null)
+                'deleted_at': group.deletedAt!.toUtc().toIso8601String(),
+            }),
+            idempotencyKey: nextUuid(),
+            createdAt: utcNow,
+          ),
+        );
+      }
+
+      final guestMembers = await (select(
+        groupMembersTable,
+      )..where((t) => t.isCurrentUser.equals(true) & t.userId.isNull())).get();
+
+      for (final member in guestMembers) {
+        final resolvedName =
+            displayName != null && displayName.trim().isNotEmpty
+            ? displayName.trim()
+            : member.displayName;
+        await (update(
+          groupMembersTable,
+        )..where((t) => t.id.equals(member.id))).write(
+          GroupMembersTableCompanion(
+            userId: Value(userId),
+            displayName: Value(resolvedName),
+            updatedAt: Value(utcNow),
+            syncStatus: const Value('pending'),
+          ),
+        );
+        await into(syncOutboxTable).insert(
+          SyncOutboxTableCompanion.insert(
+            id: nextUuid(),
+            entityType: 'group_members',
+            entityId: member.id,
+            operation: 'upsert',
+            payloadJson: jsonEncode({
+              'id': member.id,
+              'group_id': member.groupId,
+              'user_id': userId,
+              'display_name': resolvedName,
+              'avatar_color_hex': member.avatarColorHex,
+              'is_current_user': member.isCurrentUser,
+              'created_at': member.createdAt.toUtc().toIso8601String(),
+              'updated_at': utcNow.toIso8601String(),
+              if (member.deletedAt != null)
+                'deleted_at': member.deletedAt!.toUtc().toIso8601String(),
+            }),
+            idempotencyKey: nextUuid(),
+            createdAt: utcNow,
+          ),
+        );
+      }
+
+      return guestGroups.length;
+    });
   }
 }

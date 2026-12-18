@@ -8,6 +8,10 @@ import 'package:smart_split/core/l10n/locale_cubit.dart';
 import 'package:smart_split/core/router/app_router.dart';
 import 'package:smart_split/core/theme/app_theme.dart';
 import 'package:smart_split/core/theme/theme_cubit.dart';
+import 'package:smart_split/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:smart_split/features/auth/presentation/bloc/auth_event.dart';
+import 'package:smart_split/features/sync/presentation/bloc/sync_bloc.dart';
+import 'package:smart_split/features/sync/presentation/bloc/sync_event.dart';
 import 'package:smart_split/l10n/generated/app_localizations.dart';
 
 /// Root Material 3 application widget wired with [ThemeCubit], [LocaleCubit],
@@ -22,6 +26,12 @@ class SmartSplitApp extends StatelessWidget {
       providers: [
         BlocProvider<ThemeCubit>.value(value: sl<ThemeCubit>()),
         BlocProvider<LocaleCubit>.value(value: sl<LocaleCubit>()),
+        BlocProvider<AuthBloc>(
+          create: (_) => sl<AuthBloc>()..add(const AuthStarted()),
+        ),
+        BlocProvider<SyncBloc>(
+          create: (_) => sl<SyncBloc>()..add(const SyncStarted()),
+        ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {

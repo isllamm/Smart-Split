@@ -124,9 +124,11 @@ final class ExpenseRepositoryImpl implements ExpenseRepository {
       }
 
       final itemCompanions = <ExpenseItemsTableCompanion>[];
+      final outboxItems = <Map<String, Object?>>[];
       final domainItems = <ExpenseItem>[];
       for (final item in draft.items) {
         final itemId = _uuid.v4();
+        final assignedJson = jsonEncode(item.assignedMemberIds);
         itemCompanions.add(
           ExpenseItemsTableCompanion.insert(
             id: itemId,
@@ -135,10 +137,20 @@ final class ExpenseRepositoryImpl implements ExpenseRepository {
             quantity: Value(item.quantity),
             unitPriceMinorUnits: item.unitPriceMinorUnits,
             totalPriceMinorUnits: item.totalPriceMinorUnits,
-            assignedMemberIdsJson: jsonEncode(item.assignedMemberIds),
+            assignedMemberIdsJson: assignedJson,
             updatedAt: now,
           ),
         );
+        outboxItems.add({
+          'id': itemId,
+          'expense_id': expenseId,
+          'name': item.name,
+          'quantity': item.quantity,
+          'unit_price_minor_units': item.unitPriceMinorUnits,
+          'total_price_minor_units': item.totalPriceMinorUnits,
+          'assigned_member_ids_json': item.assignedMemberIds,
+          'updated_at': now.toIso8601String(),
+        });
         domainItems.add(
           ExpenseMapper.itemToDomain(
             ExpenseItemsTableData(
@@ -148,7 +160,7 @@ final class ExpenseRepositoryImpl implements ExpenseRepository {
               quantity: item.quantity,
               unitPriceMinorUnits: item.unitPriceMinorUnits,
               totalPriceMinorUnits: item.totalPriceMinorUnits,
-              assignedMemberIdsJson: jsonEncode(item.assignedMemberIds),
+              assignedMemberIdsJson: assignedJson,
               updatedAt: now,
             ),
             currency,
@@ -165,12 +177,19 @@ final class ExpenseRepositoryImpl implements ExpenseRepository {
           'id': expenseId,
           'group_id': draft.groupId,
           'title': draft.title,
+          'merchant_name': draft.merchantName,
           'category': draft.category.name,
           'paid_by_member_id': draft.paidByMemberId,
           'total_minor_units': draft.totalAmount.minorUnits,
+          'subtotal_minor_units': draft.subtotalAmount.minorUnits,
+          'tax_minor_units': draft.taxAmount.minorUnits,
+          'service_minor_units': draft.serviceAmount.minorUnits,
+          'discount_minor_units': draft.discountAmount.minorUnits,
           'currency_code': currency.code,
           'split_type': draft.splitType.name,
+          'receipt_image_path': draft.receiptImagePath,
           'splits': outboxSplits,
+          'items': outboxItems,
           'incurred_at': incurredAt.toIso8601String(),
           'updated_at': now.toIso8601String(),
         }),

@@ -2,7 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_split/core/constants/route_names.dart';
+import 'package:smart_split/core/constants/sync_constants.dart';
 import 'package:smart_split/core/di/injection.dart';
+import 'package:smart_split/features/auth/presentation/pages/login_page.dart';
 import 'package:smart_split/features/groups/domain/entities/group.dart';
 import 'package:smart_split/features/groups/domain/usecases/watch_group_by_id_use_case.dart';
 import 'package:smart_split/features/groups/presentation/bloc/group_detail_bloc.dart';
@@ -10,8 +12,10 @@ import 'package:smart_split/features/groups/presentation/bloc/group_detail_event
 import 'package:smart_split/features/groups/presentation/bloc/groups_list_bloc.dart';
 import 'package:smart_split/features/groups/presentation/bloc/groups_list_event.dart';
 import 'package:smart_split/features/groups/presentation/cubit/group_filter_cubit.dart';
+import 'package:smart_split/features/groups/presentation/cubit/join_group_cubit.dart';
 import 'package:smart_split/features/groups/presentation/pages/group_detail_page.dart';
 import 'package:smart_split/features/groups/presentation/pages/groups_dashboard_page.dart';
+import 'package:smart_split/features/groups/presentation/pages/join_group_page.dart';
 import 'package:smart_split/features/receipt_scanner/presentation/bloc/receipt_scanner_bloc.dart';
 import 'package:smart_split/features/receipt_scanner/presentation/bloc/split_canvas_bloc.dart';
 import 'package:smart_split/features/receipt_scanner/presentation/bloc/split_canvas_event.dart';
@@ -29,6 +33,15 @@ final class AppRouter {
   new() {
     router = GoRouter(
       initialLocation: RouteNames.groups,
+      redirect: (context, state) {
+        final uri = state.uri;
+        if (uri.scheme == SyncConstants.deepLinkScheme &&
+            uri.host == SyncConstants.deepLinkJoinHost &&
+            uri.pathSegments.isNotEmpty) {
+          return '/join/${uri.pathSegments.first}';
+        }
+        return null;
+      },
       routes: [
         GoRoute(
           path: RouteNames.groups,
@@ -115,13 +128,17 @@ final class AppRouter {
         ),
         GoRoute(
           path: RouteNames.auth,
-          builder: (context, state) =>
-              _RoutePlaceholderPage(routeLabel: state.uri.toString()),
+          builder: (context, state) => const LoginPage(),
         ),
         GoRoute(
           path: RouteNames.joinGroup,
-          builder: (context, state) =>
-              _RoutePlaceholderPage(routeLabel: state.uri.toString()),
+          builder: (context, state) {
+            final inviteCode = state.pathParameters['inviteCode'] ?? '';
+            return BlocProvider<JoinGroupCubit>(
+              create: (_) => sl<JoinGroupCubit>(),
+              child: JoinGroupPage(inviteCode: inviteCode),
+            );
+          },
         ),
       ],
     );

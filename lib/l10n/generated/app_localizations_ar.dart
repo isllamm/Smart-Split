@@ -311,4 +311,76 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get splitSavedMessage =>
       'تم حفظ الفاتورة المفصّلة محلياً في Drift و Outbox';
+
+  @override
+  String get accountTitle => 'الحساب والمزامنة السحابية';
+
+  @override
+  String get signInLabel => 'تسجيل الدخول';
+
+  @override
+  String get signUpLabel => 'إنشاء حساب';
+
+  @override
+  String get signOutLabel => 'تسجيل الخروج';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get displayNameLabel => 'الاسم المعروض';
+
+  @override
+  String get continueAsGuestLabel => 'المتابعة بدون إنترنت كضيف';
+
+  @override
+  String get guestModeStatus => 'وضع الضيف المحلي';
+
+  @override
+  String get signedInStatus => 'تم تسجيل الدخول';
+
+  @override
+  String get authSubtitleCloud =>
+      'سجل الدخول لمزامنة المجموعات بين أجهزتك ومسح الفواتير بـ Gemini 4 Hydrogen.';
+
+  @override
+  String get authSubtitleOffline =>
+      'لم يتم ضبط Supabase في هذه النسخة. بياناتك محفوظة محليًا بأمان داخل Drift SQLite.';
+
+  @override
+  String get cloudNotConfiguredNotice =>
+      'أضف SUPABASE_URL و SUPABASE_PUBLISHABLE_KEY عبر --dart-define لتفعيل المزامنة السحابية.';
+
+  @override
+  String get cloudSyncReadyLabel => 'المزامنة السحابية والتحديث اللحظي مفعلان';
+
+  @override
+  String get syncNowLabel => 'مزامنة الآن';
+
+  @override
+  String get syncOfflineLabel => 'بدون إنترنت';
+
+  @override
+  String get syncingLabel => 'جارٍ المزامنة...';
+
+  @override
+  String get syncSyncedLabel => 'تمت المزامنة';
+
+  @override
+  String guestDataMigratedMessage(int count) {
+    return 'تم ربط $count مجموعات محلية بحسابك';
+  }
+
+  @override
+  String get joinGroupTitle => 'الانضمام لمجموعة';
+
+  @override
+  String get joinGroupSubtitle =>
+      'اكتب اسمك للانضمام إلى دفتر Smart Split المشترك.';
+
+  @override
+  String get joinGroupButton => 'انضمام للمجموعة';
 }

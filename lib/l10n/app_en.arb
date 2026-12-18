@@ -166,5 +166,34 @@
     }
   },
   "saveChanges": "Save Changes",
-  "splitSavedMessage": "Itemized receipt saved locally to Drift & Outbox"
+  "splitSavedMessage": "Itemized receipt saved locally to Drift & Outbox",
+  "accountTitle": "Account & Cloud Sync",
+  "signInLabel": "Sign In",
+  "signUpLabel": "Create Account",
+  "signOutLabel": "Sign Out",
+  "emailLabel": "Email Address",
+  "passwordLabel": "Password",
+  "displayNameLabel": "Display Name",
+  "continueAsGuestLabel": "Continue Offline as Guest",
+  "guestModeStatus": "Offline Guest Mode",
+  "signedInStatus": "Signed In",
+  "authSubtitleCloud": "Sign in to sync groups across devices and scan receipts with Gemini 4 Hydrogen.",
+  "authSubtitleOffline": "Supabase is not configured in this build. All data stays safely in local Drift SQLite.",
+  "cloudNotConfiguredNotice": "Provide SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY via --dart-define to enable cloud auth.",
+  "cloudSyncReadyLabel": "Cloud sync & Realtime active",
+  "syncNowLabel": "Sync Now",
+  "syncOfflineLabel": "Offline",
+  "syncingLabel": "Syncing...",
+  "syncSyncedLabel": "Synced",
+  "guestDataMigratedMessage": "Linked {count} local groups to your account",
+  "@guestDataMigratedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "joinGroupTitle": "Join Group",
+  "joinGroupSubtitle": "Enter your display name to join this shared Smart Split ledger.",
+  "joinGroupButton": "Join Group"
 }
